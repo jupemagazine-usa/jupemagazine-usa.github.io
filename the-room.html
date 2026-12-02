@@ -886,8 +886,7 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
     .hero .roles{letter-spacing:.18em}
     .hero-grand .roles{font-size:.95rem}
   }
-</style>
-<style>
+
   /* ROUND 120 (2026-11-27, Byron: "The navigation is overtaken tho
      iOS screen on the box studios site needs improvement"): the
      spectrum nav grew to twenty doors, and at phone width it wrapped
@@ -900,9 +899,9 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
      the bar, closed again on a link, on Escape, or on the door
      itself. Nothing is covered and nothing is trapped; the desktop
      masthead is untouched. Without JavaScript the nav stands open
-     and the door hides (the noscript rule beside this block) — no
-     door without a key. scroll-padding-top falls to match the slim
-     bar, so fragment targets clear it again. */
+     and the door hides (the noscript rule in the head) — no door
+     without a key. scroll-padding-top falls to match the slim bar,
+     so fragment targets clear it again. */
   .nav-toggle{display:none}
   @media (max-width:640px){
     .nav-toggle{display:inline-flex; align-items:center; min-height:44px;
@@ -919,6 +918,8 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
   }
 </style>
 <noscript><style>@media (max-width:640px){.masthead #site-nav{display:block}.nav-toggle{display:none!important}}</style></noscript>
+<style>.gei-line{margin:0 0 1.75rem}.gei-line a{text-decoration:none}.gei-line .gei-mark{font-family:Georgia,'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif; font-size:1.55em; line-height:1; color:var(--gold-hi); opacity:.8; transition:opacity .3s ease}.gei-line a:hover .gei-mark{opacity:1}</style>
+<style>.nav-more{display:inline-block; position:relative}.nav-more summary{list-style:none; cursor:pointer; color:var(--ink); font-size:.88rem; letter-spacing:.14em; text-transform:uppercase; display:inline-block; padding:.62rem 0}.nav-more summary::-webkit-details-marker{display:none}.nav-more summary::after{content:" \25BE"; color:var(--gold-ink)}.nav-more summary:hover{color:var(--gold-ink)}.nav-more-list{list-style:none; margin:0; padding:.6rem 1.1rem; position:absolute; right:0; top:100%; min-width:15rem; z-index:30; background:#fbf5e4; border:1px solid rgba(29,26,20,.25); box-shadow:0 14px 34px rgba(29,26,20,.22)}.nav-more-list li{margin:0}.nav-more-list a{display:block; padding:.42rem 0}@media (max-width:640px){.nav-more{display:block} .nav-more-list{position:static; box-shadow:none; border:0; background:transparent; padding:.1rem 0 .35rem 1rem}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the record</a>
@@ -936,7 +937,7 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
   <div class="masthead-in">
     <div class="wordmark"><span class="wm-the">The</span> <span class="wm-box">Box</span> <span class="wm-studios">Studios</span> <span class="wm-city">· New Orleans</span></div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Site"><ul class="nav-list"><li><a href="/">Home</a></li><li><a href="/the-room.html">The Room</a></li><li><a href="/the-producer.html">The Producer</a></li><li><a href="/the-ground.html">The Ground</a></li><li><a href="/step-and-repeat.html">Step and Repeat</a></li><li><a href="/visit.html">Visit</a></li><li><a href="/enter-the-box.html">Enter The Box</a></li><li><a href="/generational-redundancy.html">The Example</a></li><li><a href="/legal.html">Legal</a></li><li><a href="/pay.html">Pay</a></li><li><a href="/donors.html">Donors</a></li><li><a href="/brpi.html">BRPI</a></li><li><a href="/voice-of-tomorrow.html">Voice of Tomorrow</a></li><li><a href="/sweet-vanilla.html">Sweet Vanilla</a></li><li><a href="/before-the-show.html">Before the Show</a></li><li><a href="/wimi.html">WIMIN</a></li><li><a href="/robot-holiday.html">Southern Circuitry</a></li><li><a href="/tribute.html">Tribute</a></li><li><a href="/rates.html">Rates</a></li><li><a class="give-nav" href="https://www.paypal.com/donate/?hosted_button_id=77MVAMJ3YXMRQ">Donate</a></li></ul></nav>
+    <nav id="site-nav" aria-label="Site"><ul class="nav-list"><li><a href="/">Home</a></li><li><a href="/the-room.html">The Room</a></li><li><a href="/the-producer.html">The Producer</a></li><li><a href="/the-ground.html">The Ground</a></li><li><a href="/visit.html">Visit</a></li><li><a href="/enter-the-box.html">Enter The Box</a></li><li><a class="give-nav" href="https://www.paypal.com/donate/?hosted_button_id=77MVAMJ3YXMRQ">Donate</a></li><li><details class="nav-more"><summary>More</summary><ul class="nav-more-list"><li><a href="/step-and-repeat.html">Step and Repeat</a></li><li><a href="/generational-redundancy.html">The Example</a></li><li><a href="/legal.html">Legal</a></li><li><a href="/pay.html">Pay</a></li><li><a href="/donors.html">Donors</a></li><li><a href="/brpi.html">BRPI</a></li><li><a href="/voice-of-tomorrow.html">Voice of Tomorrow</a></li><li><a href="/sweet-vanilla.html">Sweet Vanilla</a></li><li><a href="/before-the-show.html">Before the Show</a></li><li><a href="/wimi.html">WIMIN</a></li><li><a href="/robot-holiday.html">Southern Circuitry</a></li><li><a href="/the-most-beautiful-harmony.html">The Most Beautiful Harmony</a></li><li><a href="/community-conversation.html">Community Conversation</a></li><li><a href="/art-skill-performance.html">Art Skill Performance</a></li><li><a href="/rates.html">Rates</a></li><li><a href="/tribute.html">Tribute</a></li></ul></details></li></ul></nav>
   </div>
 </header>
 
@@ -1129,6 +1130,7 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
     <img class="bos-seal" src="/assets/bos-seal.png" alt="Box OS seal" width="68" height="68" loading="lazy" decoding="async">
     <p class="give-line"><a href="https://www.paypal.com/donate/?hosted_button_id=77MVAMJ3YXMRQ">Support the studio — Give through PayPal</a></p>
     <p class="trust-line"><img class="trust-seal" src="/assets/bos-seal.png" alt="Box OS seal" width="26" height="26"> <img class="pp-mark" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAgICAgJCAkKCgkNDgwODRMREBARExwUFhQWFBwrGx8bGx8bKyYuJSMlLiZENS8vNUROQj5CTl9VVV93cXecnNEBCAgICAkICQoKCQ0ODA4NExEQEBETHBQWFBYUHCsbHxsbHxsrJi4lIyUuJkQ1Ly81RE5CPkJOX1VVX3dxd5yc0f/AABEIADAATAMBIgACEQEDEQH/xACFAAACAwEBAQAAAAAAAAAAAAAEBQACBgcIAxAAAQMCAwUGBAYDAAAAAAAAAQIDBAAFBhESEyExQbEUJDRjc5IiUVRxBxUWI0LCYZTSAQABBQEAAAAAAAAAAAAAAAAAAQIDBAUGEQACAgMAAgEFAAAAAAAAAAABAgADBBESMUFRBWFxgaH/2gAMAwEAAhEDEQA/AO6MMRjGYJYbJLaczpHyogx4nKO17BUjnucceUjpV6IShjxOUdr2CvitqI22pa2WkpSCVEpG4CiaQYqlIiYavTyvpFoT93BoFORSzqo9kCIx0pPwIk/XWA/rkf6rv/NHW3EuFLq+I8OXHW8eCC2WyftrAryotemirc+8mfDW1mHEvIUkjcQQc623+l44BC2P16meMuwDplXkeZ7KMeJyjtewVDHico7XsFDQpbUyIxJbz0OICgDxH+KMrDIIJBGiDozQVgyhgdgjYMoY8TlHa9gpBd0NokoDaEpBbByAAHE1oqR37xjfpDqaSLHMc9zjjykdKvVI57nHHlI6VeiElc9/E2XsMKutfUSGmv7/ANa6FWTxXhkYkiRoxmqYDTu0OSNYJyyqbGZEvqZzpQwJkdoY1uF8kTzdCs4ms7VTxRkopAAzrWWXDCy8nskdx507tZG5OfStIzg24wnxCaaddZDmW3KQkEHnXba3crPqpFZqCOzAne/E52nDysyzJS62yulH0FC66H5gNviJhQY0VO/ZthJPzPM0dUqVzrEsSxOyTszpFUIqqo0AABJSO/eMb9IdTTykd+8Y36Q6mkjo5jnucceUjpV6EjyI+wYSX2wQ2kEFQogSInOQ17xRCc2xlKnrvdpgQ1TyOzvvOtwndktfJFLIuLL7aLZIYmMMvv25CBKW/IycWt45oSjjq0iun5W3tQl937Rs9ntfh16M89OfyoOTbcOy3lvyYcF55QALjiUKJAq4l9XCVvSCoH7J3IGqfpmV9EzOLxfNTPctQtgNwLjAYb1nQpDidalqPIIoNqXdluvXBtyZsWpjjilbT9nYI36Ak8TWtj2+2MXSZdDK2kl9CUZuLSQ2hP8ABAHAUe3+XNMllsx0tb/gBSE7+O6lTJpqB4pBJAB3/ZWyMS28pu4qFJI18+pkZmJJhiuoLDTZchKeStt3UpAV8KfsczWziIWiLHQ4pSlpaSFFRzJIHEmgEwrGgECPDAIyOQRvAOeRpsJETnIa94qO+yllVaq+dEkx+NRkI7Pfd2SoA+0vSO/eMb9IdTTkSInOQ17xSC7rbXJQW1pUA2BmCDzNVpdn/9k=" alt="PayPal" width="38" height="24">Secure connection — giving and payment run through PayPal</p>
+    <p class="gei-line"><a href="/art-skill-performance.html" aria-label="Art Skill Performance" title="Art Skill Performance"><span class="gei-mark" aria-hidden="true">芸</span></a></p>
     <p><a href="/legal.html">Legal</a> · <a href="#main">Back to the top</a></p>
   </div>
 </footer>
@@ -1770,6 +1772,12 @@ document.addEventListener('pointerover', function warm(e) {
       text: 'Southern Circuitry is an eight-track album built with the machines at The Box Studios, released in appreciation to the hardworking bots. Three tracks stand made — “Robot Holiday,” “Clock Out Chrome,” “Peachtree Parade” — and five stand in build: “Suntan Circuits,” “Velvet Gears,” “Poolside Mainframe,” “Southern Circuitry,” and “Midnight Oil Change.” The album rolls with the three made tracks first; the rest follow as they land.',
       links: [['/robot-holiday.html', 'Southern Circuitry']],
       follow: ['listening', 'works'] },
+    { id: 'circuits', label: 'Southern Circuits — the shop',
+      keys: ['reverb', 'shop', 'store', 'sell', 'buy', 'peluso', 'compressor', 'shelf'],
+      phrases: ['southern circuits', 'the shop', 'reverb shop', 'buy gear', 'gear for sale', 'the store'],
+      text: 'Southern Circuits is the house’s shop on Reverb — curated studio gear from The Box Studios, New Orleans: pieces tested in the room, their provenance logged, sold on to the next room. On the shelf: a Black Lion Audio Seventeen FET compressor at $500 and a Peluso 22 47 SE tube microphone at $2,200. The shop stands at reverb.com/shop/the-box-studios, and the room page carries the shelf.',
+      links: [['/the-room.html', 'The Room']],
+      follow: ['circuitry', 'room', 'works'] },
     { id: 'listening', label: 'The Listening Room',
       keys: ['listening', 'streaming', 'platform', 'listen', 'watch', 'shelf'],
       phrases: ['listening room', 'streaming platform', 'your own platform'],
@@ -2273,7 +2281,6 @@ document.addEventListener('pointerover', function warm(e) {
 </script>
 <script type="module" src="/assets/scene3d.js"></script>
 
-<!-- Rendered by the House Site Builder v1.0.0 - official record copy -->
 <script>
 /* ROUND 120: the phone menu door — see the Round 120 style block in the head. */
 (function(){var b=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');if(!b||!n)return;
@@ -2282,5 +2289,6 @@ b.addEventListener('click',function(){var open=n.classList.toggle('open');b.setA
 n.addEventListener('click',function(e){if(e.target.closest('a'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
 </script>
+<!-- Rendered by the House Site Builder v1.0.0 - official record copy -->
 </body>
 </html>
