@@ -1,1 +1,39 @@
-{"background_color":"#050814","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"/icon-512.png","type":"image/png"}],"name":"The Box Studios","scope":"/","short_name":"The Box Studios","start_url":"/","theme_color":"#050814"}
+{
+  "name": "The Box Studios",
+  "short_name": "The Box Studios",
+  "id": "/",
+  "description": "The Box Studios, New Orleans \u2014 a museum of music and media: publishing, licensing, books, apps, and films, made in one room at 7367 Chef Menteur Hwy.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050814",
+  "theme_color": "#050814",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Enter The Box",
+      "url": "/enter-the-box.html"
+    },
+    {
+      "name": "The Room",
+      "url": "/the-room.html"
+    },
+    {
+      "name": "Rates",
+      "url": "/rates.html"
+    }
+  ]
+}
