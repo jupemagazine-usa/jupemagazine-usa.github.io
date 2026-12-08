@@ -651,7 +651,7 @@
   /* LEASE THE BOT — the desk's chat, on the site (Byron's order,
      2026-10-23: "Lease the Chat Bot. On website."). Built in-house, no
      outside service: the bot fronts the desk, takes the intake in
-     the six-step manner (intake first), answers from the record, and
+     the qualifying manner (intake first), answers from the record, and
      hands the intake to the desk by email. Nothing is agreed in the
      chat; the desk answers in writing. House dress: paper card, ink
      text, gold rule, mono labels. */
@@ -1804,8 +1804,9 @@ document.addEventListener('pointerover', function warm(e) {
 <script>
 /* LEASE THE BOT — the chat engine. In-house, no outside service, no
    tracking: the conversation lives in this page only. The bot fronts
-   The desk — it takes the intake (name, principal, matter,
-   details, reply email) and hands it to the desk as an email the
+   The desk — it takes the intake (the need, the work, the time
+   held in mind, the name, the best contact) and hands it to the
+   desk as an email the
    visitor sends; it answers simple questions from the record. The
    desk answers in writing. Nothing is agreed in this chat.
    ROUND 121 (2026-11-27) — THE POWER PASS, AND SINGULARITY. One
@@ -1822,7 +1823,16 @@ document.addEventListener('pointerover', function warm(e) {
    inside the one conversation lets the chat refer back to the
    matter already named. The standing lines stand verbatim: nothing
    is agreed in this chat; terms exist only in a signed written
-   agreement; the desk answers in writing. */
+   agreement; the desk answers in writing.
+   ROUND 122 (2026-12-08) — THE QUALIFYING INTAKE. Byron's law for
+   this door: the chat "gives opportunities to get to the level that
+   deserves my attention — avoided bottlenecks." The intake now
+   qualifies studio work in order — the need, the work, the time
+   held in mind, the name, the best contact — and at review the
+   visitor sends the request to the studio as an email; the studio
+   answers at that contact to arrange the appointment. No prices
+   are quoted in the intake and no dates are promised: the
+   appointment is arranged in the reply, in writing. */
 (function () {
   var launch = document.getElementById('bot-launch');
   var panel = document.getElementById('bot-panel');
@@ -1842,30 +1852,35 @@ document.addEventListener('pointerover', function warm(e) {
   var started = false;
   var inIntake = false;
   var step = 0;
-  var intake = { name: '', principal: '', matter: '', details: '', email: '' };
+  var intake = { name: '', matter: '', details: '', when: '', contact: '' };
   var mem = { topic: null };
-  /* ROUND 38 (MA PROOF): the intake opens with the purpose — what
-     the visitor is here for — then the matter plainly, then name,
-     principal, and the reply address. The name no longer bars the
-     door before the visitor has said why they came. */
+  /* ROUND 122: the qualifying intake, in Byron's order — the need
+     first (what the visitor is here for), then the work in a few
+     words, then the time held in mind, then the name, then the best
+     contact, email or phone. The need opens the door; the name no
+     longer bars it before the visitor has said why they came. */
   var STEPS = [
-    { key: 'matter', ask: 'What are you here for? Choose one, or write it plainly.', chips: ['The room', 'The ground', 'Learning', 'A session arrangement', 'Credits and the record', 'Press', 'Another matter'] },
-    { key: 'details', ask: 'The matter, plainly — the facts you hold, and what you are asking for.' },
-    { key: 'name', ask: 'Your name — you, the person, not only your company.' },
-    { key: 'principal', ask: 'Who do you represent? Name your principal — or say “myself.”' },
-    { key: 'email', ask: 'An email address for the desk’s written reply.' }
+    { key: 'matter', ask: 'What do you need? Choose one, or write it plainly.', chips: ['Recording session', 'Mix & master', 'The Virtual Studio — a remote session', 'Something else'] },
+    { key: 'details', ask: 'The work, in a few words — what are you making?' },
+    { key: 'when', ask: 'And when are you looking to do it? Name the time you hold in mind — the studio answers, and the appointment is arranged in the reply.' },
+    { key: 'name', ask: 'Your name.' },
+    { key: 'contact', ask: 'Your best contact — an email address or a phone number. The studio answers there, to arrange the appointment.' }
   ];
-  /* ROUND 121: a word of guidance per matter, said before the details
-     question, so each kind of matter is collected the way the desk
-     reads it. Guidance only — it states no terms and makes no offer. */
+  /* ROUND 121, carried into ROUND 122: a word of guidance per
+     matter, said before the work question, so each kind of work is
+     collected the way the studio reads it. Guidance only — it
+     states no terms, quotes no price, and makes no offer. */
   var MATTER_GUIDE = {
-    'The room': 'For the room: say what you want to make, and the dates you hold in mind. The desk quotes the whole work in writing.',
-    'A session arrangement': 'For a session: say what you want to make, and the dates you hold in mind. The desk quotes the whole work in writing.',
+    'Recording session': 'The room at The Box Studios, in New Orleans East. The work first, in a few words.',
+    'Mix & master': 'Mixing and mastering, on the studio’s own rig. The work first, in a few words.',
+    'The Virtual Studio — a remote session': 'The Virtual Studio is the remote door: send your stems, the work is mixed on the studio’s rig, and you listen live from where you are. The work first, in a few words.',
+    'Something else': '',
+    'A session arrangement': 'For a session: say what you want to make, in a few words.',
+    'The room': 'For the room: say what you want to make, in a few words.',
     'The ground': 'For the ground: say which part your matter touches — the building, a lease portion, or the garden lot — and what you are asking for.',
     'Learning': 'For learning: say what you want to learn, and where you stand now. Learning at the ground is arranged in writing, intern to the experience.',
     'Credits and the record': 'For the record: name the work, and the credit or the record as you hold it. The desk checks it against the house record.',
-    'Press': 'For press: name your publication, and what you are asking for. The desk answers in writing.',
-    'Another matter': ''
+    'Press': 'For press: name your publication, and what you are asking for. The desk answers in writing.'
   };
 
   /* THE RECORD — every answer drawn from the site's own pages.
@@ -1898,7 +1913,7 @@ document.addEventListener('pointerover', function warm(e) {
     { id: 'whatis', label: 'What is Enter The Box?',
       keys: ['enter', 'chat', 'chatbot', 'bot'],
       phrases: ['what is enter the box', 'what is this chat', 'who are you', 'what is this', 'what is enter'],
-      text: 'Enter The Box is the desk\'s chat at The Box Studios — for right now: learn from the Black Owned Experience. It takes intakes — name, principal, matter — and answers from the record. The desk answers in writing, by email. Nothing is agreed in this chat.',
+      text: 'Enter The Box is the desk\'s chat at The Box Studios — for right now: learn from the Black Owned Experience. It takes requests — the need, the work, your name, and where the studio can answer — and answers from the record. The desk answers in writing, by email. Nothing is agreed in this chat.',
       follow: ['learning', 'desk'] },
     { id: 'studio', label: 'What is The Box Studios?',
       keys: ['museum', 'studio', 'studios', 'history'],
@@ -2081,7 +2096,7 @@ document.addEventListener('pointerover', function warm(e) {
     { id: 'presses', label: 'The presses — NewMusic & Repeatable',
       keys: ['press', 'news', 'newspaper', 'papers', 'magazine', 'repeatable', 'newmusic', 'scrolls', 'instagram', 'social'],
       phrases: ['newmusic press', 'repeatable press', 'the presses', 'world scrolls', 'your instagram'],
-      text: 'The house’s papers of record: NewMusic Press and Repeatable Press — “News that you can repeat.” The World Scrolls is the house’s daily comic. The studio’s Instagram is @bee._dee. A press matter opens by intake: tap Start an intake and choose Press.',
+      text: 'The house’s papers of record: NewMusic Press and Repeatable Press — “News that you can repeat.” The World Scrolls is the house’s daily comic. The studio’s Instagram is @bee._dee. A press matter opens by intake: tap Start an intake, choose Something else, and name it as press.',
       links: [['/project-biographies.html', 'Project Biographies']],
       follow: ['comic', 'influencers'] },
     { id: 'influencers', label: 'Real Influencers of New Orleans',
@@ -2135,7 +2150,7 @@ document.addEventListener('pointerover', function warm(e) {
     { id: 'credits', label: 'Credits & the record',
       keys: ['credits', 'credit', 'registry', 'registered', 'bmi', 'works'],
       phrases: ['credits and the record', 'the record', 'registered works', 'my credit'],
-      text: 'The house keeps its record on this site: the series and screen works, the marks, pillars and programs, and the characters, each on the biography pages — and the record of works administered from the room stands on The Room page. A credits or record matter opens by intake: tap Start an intake and choose Credits and the record, and the desk checks it against the house record.',
+      text: 'The house keeps its record on this site: the series and screen works, the marks, pillars and programs, and the characters, each on the biography pages — and the record of works administered from the room stands on The Room page. A credits or record matter opens by intake: tap Start an intake, choose Something else, and name the matter — and the desk checks it against the house record.',
       links: [['/the-room.html', 'The Room'], ['/project-biographies.html', 'Project Biographies']],
       follow: ['room', 'works'] },
     { id: 'legal', label: 'Legal — the terms',
@@ -2245,8 +2260,8 @@ document.addEventListener('pointerover', function warm(e) {
     answerEntry(entry);
   }
   function greet() {
-    say('Enter The B · O · X — for right now: learn from the Black Owned Experience. The Box Studios, New Orleans.');
-    say('I take intakes and answer from the record — the room, the ground, the works, the apps. Ask in plain words. The desk answers in writing; nothing is agreed in this chat, and terms exist only in a signed written agreement.');
+    say('Enter The B · O · X — The Box Studios, New Orleans.');
+    say('The desk keeps this door. Say what you need, and it is taken in order — the need, the work, the time you hold in mind, your name, and where the studio can answer. A complete request is the one that reaches the studio’s attention. I also answer from the record — the room, the ground, the works, the apps — ask in plain words. The studio answers in writing; nothing is agreed in this chat, and terms exist only in a signed written agreement.');
     menuChips();
   }
   /* ROUND 38 (MA PROOF): focusing the chat's input must never scroll
@@ -2258,7 +2273,7 @@ document.addEventListener('pointerover', function warm(e) {
   function startIntake() {
     inIntake = true;
     step = 0;
-    intake = { name: '', principal: '', matter: '', details: '', email: '' };
+    intake = { name: '', matter: '', details: '', when: '', contact: '' };
     say('Start an intake', 'user');
     say('We will take it in order: intake first, then the desk. ' + STEPS[0].ask);
     chips(STEPS[0].chips.map(function (label) {
@@ -2272,7 +2287,7 @@ document.addEventListener('pointerover', function warm(e) {
   function beginIntake(entry) {
     sayAnswer(entry);
     inIntake = true;
-    intake = { name: '', principal: '', matter: entry.matter || '', details: '', email: '' };
+    intake = { name: '', matter: entry.matter || '', details: '', when: '', contact: '' };
     step = 1;
     var g = MATTER_GUIDE[intake.matter];
     if (g) say(g);
@@ -2298,31 +2313,32 @@ document.addEventListener('pointerover', function warm(e) {
   }
   function intakeBody() {
     return [
-      'LEASE THE BOT — INTAKE',
+      'ENTER THE B · O · X — APPOINTMENT REQUEST',
+      'Need: ' + intake.matter,
+      'The work: ' + intake.details,
+      'When: ' + intake.when,
       'Name: ' + intake.name,
-      'Principal: ' + intake.principal,
-      'Matter: ' + intake.matter,
-      'Details: ' + intake.details,
-      'Reply to: ' + intake.email
+      'Contact: ' + intake.contact
     ].join('\n');
   }
   function reviewChips() {
     chips([
-      { label: 'Send to the desk', act: sendToDesk },
-      { label: 'Copy the intake', act: copyIntake },
+      { label: 'Send to the studio', act: sendToDesk },
+      { label: 'Copy the request', act: copyIntake },
       { label: 'Start over', act: startIntake }
     ]);
   }
   function review() {
-    say('Your intake, as the desk will receive it — Matter: ' + intake.matter + ' · Name: ' + intake.name + ' · Principal: ' + intake.principal + ' · Reply to: ' + intake.email);
+    say('Your request, as the studio will receive it — Need: ' + intake.matter + ' · Name: ' + intake.name + ' · Contact: ' + intake.contact);
     say(intake.details);
-    say('Send it, and your email program opens with the intake addressed to the desk — or copy the intake whole, and paste it where you write. The desk answers in writing. The matter is opened — nothing is agreed until paper.');
+    say('When: ' + intake.when);
+    say('Send it, and your email program opens with the request addressed to the studio. The studio answers at your contact to arrange the appointment — the booking is made in that reply, in writing. Or copy the request whole, and paste it where you write. The matter is opened — nothing is agreed until paper.');
     reviewChips();
   }
   function copyIntake() {
     var body = intakeBody();
     function done() {
-      say('Copied — the intake is on your clipboard, whole. Paste it into an email to ' + DESK + ', and the desk takes it from there — in writing.');
+      say('Copied — the request is on your clipboard, whole. Paste it into an email to ' + DESK + ', and the studio takes it from there — in writing.');
       reviewChips();
     }
     function fallbackCopy() {
@@ -2337,7 +2353,7 @@ document.addEventListener('pointerover', function warm(e) {
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
       if (ok) { done(); } else {
-        say('The copy did not take on this device. Send it instead — the Send chip opens your email program with the intake addressed to the desk.');
+        say('The copy did not take on this device. Send it instead — the Send chip opens your email program with the request addressed to the studio.');
         reviewChips();
       }
     }
@@ -2348,16 +2364,16 @@ document.addEventListener('pointerover', function warm(e) {
     }
   }
   function sendToDesk() {
-    var subject = 'Enter The B · O · X — intake: ' + intake.matter;
+    var subject = 'Enter The B · O · X — appointment request: ' + intake.matter;
     window.location.href = 'mailto:' + DESK + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(intakeBody());
     inIntake = false;
-    say('The intake is addressed to ' + DESK + '. Send the email, and the desk takes it from there — in writing.');
+    say('The request is addressed to ' + DESK + '. Send the email, and the studio answers at your contact to arrange the appointment — in writing.');
     menuChips();
   }
   function endIntake() {
     inIntake = false;
     step = 0;
-    say('The intake is closed — nothing was sent. The doors stay open: ask me from the record, or write to the desk — ' + DESK + '.');
+    say('The request is closed — nothing was sent. The doors stay open: ask me from the record, or write to the desk — ' + DESK + '.');
     menuChips();
   }
   function answer(text) {
@@ -2365,10 +2381,15 @@ document.addEventListener('pointerover', function warm(e) {
     if (!s) return;
     say(text, 'user');
     if (/^(cancel|stop|never mind|quit|exit)$/i.test(text)) { endIntake(); return; }
-    if (s.key === 'email' && text.indexOf('@') === -1) {
-      say('That does not read as an email address. ' + s.ask);
-      focusInput();
-      return;
+    if (s.key === 'contact') {
+      var digits = text.replace(/[^0-9]/g, '');
+      var atPos = text.indexOf('@');
+      var emailOk = atPos > 0 && text.indexOf('.', atPos) > atPos + 1;
+      if (!emailOk && digits.length < 7) {
+        say('That does not read as an email address or a phone number. ' + s.ask);
+        focusInput();
+        return;
+      }
     }
     intake[s.key] = text;
     step++;
