@@ -32,6 +32,23 @@ The Byron Jupiter Agency is the agency of this house — one counter, many doors
 - A recording fund stands behind every project — budgeted, receipted, and accounted, so the music is the only surprise.
 - Over all of it stands the mission: a sustainable industry in New Orleans — one whose value appreciates year over year.
 
+## The Creators Playhouse Collection
+
+The house's spectrum of record is The Creators Playhouse Collection — the twelve Astounding Colors, created December 10, 2026. They run on this site as the Spectrum Fonts system: display type set across the twelve, in order and back. The twelve, with their values:
+
+1. Jupiter Gold — #FFB800
+2. Haint Blue — #17BEBB
+3. Bayou Emerald — #00B36B
+4. Second Line Magenta — #E0218A
+5. Ultraviolet Brass — #7B2FF7
+6. Creole Coral — #FF4E42
+7. Midnight Quarter — #14213D
+8. Dark Vanilla — #F3E5CF
+9. Neon Gospel — #39FF88
+10. Onyx Brass — #C6A15A
+11. Congo Square Red — #D90429
+12. Laser Lemon — #E8FF47
+
 ## The house
 - [Home](https://theboxstudiosofneworleans.com/): the house and the room at its center, and the record kept — including JUPETEENTH, the ground on film.
 - [The Producer](https://theboxstudiosofneworleans.com/the-producer): Byron Jupiter — producer, engineer, archivist, internal champion — and the portrait record.
