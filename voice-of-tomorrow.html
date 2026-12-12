@@ -929,6 +929,172 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
   }
 </style>
 <noscript><style>@media (max-width:640px){.masthead #site-nav{display:block}.nav-toggle{display:none!important}}</style></noscript>
+<style>
+/* ROUND AR (2026-12-11, Byron's order): the Space Library discipline carried to
+   The Box Studios site — layered raised panels, stepped tonal bands, a strict
+   corporate grid, ink-on-bone throughout. One design layer, added after every
+   earlier round; no earlier rule is edited and no script is touched. The
+   ground steps down a tone so the panels stand raised from it; the panels
+   themselves step through three bone tones down the page, each closed with a
+   gold head rule and a layered shadow. Section heads become a control grid:
+   the number in its own bordered cell, the heading monumental beside it. */
+:root{
+  --ar-ground:#eae0c6;
+  --ar-step-1:#fffdf4;
+  --ar-step-2:#faf3e1;
+  --ar-step-3:#f2e9d2;
+  --ar-shadow-lg:0 24px 48px -20px rgba(29,26,20,.30), 0 8px 18px rgba(29,26,20,.10);
+  --ar-shadow-sm:0 10px 22px -10px rgba(29,26,20,.22), 0 3px 7px rgba(29,26,20,.08);
+}
+body{background:var(--ar-ground)}
+main{padding-top:clamp(1.5rem,4vw,2.75rem)}
+main > section{
+  background:var(--ar-step-1);
+  border:1px solid var(--line);
+  border-top:3px solid var(--gold-deep);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,253,244,.55), var(--ar-shadow-lg);
+  padding:clamp(2rem,4.5vw,3.25rem) clamp(1.25rem,4vw,2.75rem);
+  margin:0 0 clamp(1.75rem,4vw,2.75rem);
+}
+main > section:nth-of-type(3n+2){background:var(--ar-step-2)}
+main > section:nth-of-type(3n+3){background:var(--ar-step-3)}
+main > section:last-of-type{margin-bottom:.5rem}
+.sec-head{
+  align-items:stretch;
+  border-bottom:1px solid var(--line);
+  padding-bottom:1rem;
+  margin-bottom:1.75rem;
+}
+.sec-num{
+  display:inline-flex; align-items:center;
+  border:1px solid var(--line); border-top:3px solid var(--gold-deep);
+  background:rgba(255,253,244,.7);
+  padding:.1em .75em;
+  box-shadow:var(--ar-shadow-sm);
+}
+section h2, .sec-head h2{
+  font-size:clamp(2.05rem,5.2vw,3.4rem);
+  letter-spacing:-.012em;
+  line-height:1.02;
+}
+main > section > p:first-of-type{
+  font-size:1.14em;
+  line-height:1.62;
+}
+.panel-art, .door-card{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75), inset 0 0 0 1px rgba(255,253,244,.6), var(--ar-shadow-lg);
+}
+.hero{
+  border-bottom:3px solid var(--gold-deep);
+  box-shadow:0 34px 64px -30px rgba(3,6,16,.6);
+  margin-bottom:clamp(1.75rem,4vw,2.75rem);
+}
+::selection{background:var(--gold); color:var(--ink)}
+@media (max-width:640px){
+  main > section{padding:1.6rem 1.1rem 1.9rem}
+  .sec-head{padding-bottom:.8rem; margin-bottom:1.35rem}
+}
+</style>
+<style>
+/* ROUND SPECTRUM (2026-12-11, Byron's order — "Spectrum Fonts with the
+   playhouse collection integration, should be captivating to infants
+   and up" · "And symbols for those who are not able to read" · "Must
+   pass the color blind and ADHD compliant" · "And ensure symmetry"):
+   the site's spectrum is re-founded on the twelve Astounding Colors of
+   The Creators Playhouse — the collection of record, seated Dec 10,
+   2026 (~/workspace/empire/brand/colors-2026-12-10/PALETTE.md) — and
+   nowhere else. The sequence runs BALANCED everywhere it appears:
+   the twelve in their order, then mirrored back, so no color is
+   scattered and the band answers itself end for end.
+   - Furniture (the silk thread, the rules, the colophon band) carries
+     the full twelve in that balanced order.
+   - Display type on the dark hero carries the eleven that hold
+     WCAG AA large-text contrast (3:1 or better) against the hero
+     ground; the twelfth, Midnight Quarter, is the ground family the
+     letters stand on, and rides the band beneath them.
+   - Section headings on the bone panels take the spectrum as SOLID
+     colors in balanced rotation — Second Line Magenta, Ultraviolet
+     Brass, Midnight Quarter, Congo Square Red — the four that hold
+     3:1 or better on every panel tone (measured worst case 3.65:1).
+     Each heading's color is paired with the section's symbol, drawn
+     in the same color: hue is never the only carrier of anything.
+   - Reading text stands DOWN from the Round 78 spectrum: body copy
+     is ink on bone, 14.35:1 or better. Navigation and footer links
+     stand down from the Round 80 spectrum: small wayfinding text is
+     solid, never gradient. The wordmark returns to its solid dress.
+   Nothing in this layer moves, flashes, or cycles: the spectrum
+   lands as order, not noise. */
+:root{
+  --silk:linear-gradient(90deg, #FFB800 0.00%, #17BEBB 4.55%, #00B36B 9.09%, #E0218A 13.64%, #7B2FF7 18.18%, #FF4E42 22.73%, #14213D 27.27%, #F3E5CF 31.82%, #39FF88 36.36%, #C6A15A 40.91%, #D90429 45.45%, #E8FF47 50.00%, #D90429 54.55%, #C6A15A 59.09%, #39FF88 63.64%, #F3E5CF 68.18%, #14213D 72.73%, #FF4E42 77.27%, #7B2FF7 81.82%, #E0218A 86.36%, #00B36B 90.91%, #17BEBB 95.45%, #FFB800 100.00%);
+  --silk-text:linear-gradient(90deg, #FFB800 0.00%, #17BEBB 5.00%, #00B36B 10.00%, #E0218A 15.00%, #7B2FF7 20.00%, #FF4E42 25.00%, #F3E5CF 30.00%, #39FF88 35.00%, #C6A15A 40.00%, #D90429 45.00%, #E8FF47 50.00%, #D90429 55.00%, #C6A15A 60.00%, #39FF88 65.00%, #F3E5CF 70.00%, #FF4E42 75.00%, #7B2FF7 80.00%, #E0218A 85.00%, #00B36B 90.00%, #17BEBB 95.00%, #FFB800 100.00%);
+  --sp-magenta:#E0218A;
+  --sp-ultra:#7B2FF7;
+  --sp-midnight:#14213D;
+  --sp-red:#D90429;
+  --sp-chip:#F3E5CF;
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero h1{
+    background:var(--silk-text);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+  }
+  main section p:not(.cta-line):not(.legal):not(.door-card):not(:has(.press-mount)):not(:has(.scrolls-mount)),
+  main section li{
+    background:none;
+    -webkit-text-fill-color:var(--ink); color:var(--ink);
+  }
+  nav .nav-list a, footer a{
+    background:none;
+    -webkit-text-fill-color:currentColor;
+  }
+  .wordmark .wm-box{
+    background:none;
+    -webkit-text-fill-color:var(--gold-ink); color:var(--gold-ink);
+  }
+  .wordmark .wm-studios, .wordmark .wm-city{
+    background:none;
+    -webkit-text-fill-color:#9c2f80; color:#9c2f80;
+  }
+}
+/* Section headings in balanced spectrum rotation. The cycle runs
+   magenta, ultraviolet, midnight, red, midnight, ultraviolet, and
+   repeats — the page's headings mirror as they descend. */
+.sec-head h2.sp-a{color:var(--sp-magenta)}
+.sec-head h2.sp-b{color:var(--sp-ultra)}
+.sec-head h2.sp-c{color:var(--sp-midnight)}
+.sec-head h2.sp-d{color:var(--sp-red)}
+/* Symbols for those who do not read. One bold mark per section head,
+   in a Dark Vanilla cell that answers the number cell across the
+   head: same measure (2.9rem), same border, same gold head rule.
+   The silk rule drops to its own full row beneath both. */
+.sec-head .lm2-rule{flex:0 0 100%; order:9}
+.sec-num{min-width:2.9rem; height:2.9rem; justify-content:center}
+.sec-sym{
+  order:5; margin-left:auto; flex:none;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:2.9rem; height:2.9rem;
+  background:var(--sp-chip);
+  border:1px solid var(--line); border-top:3px solid var(--gold-deep);
+  box-shadow:var(--ar-shadow-sm);
+}
+.sec-sym svg{width:1.7rem; height:1.7rem; display:block}
+.door-card>.sec-sym{display:flex; margin:0 0 .55rem}
+.sec-sym.sp-a{color:var(--sp-magenta)}
+.sec-sym.sp-b{color:var(--sp-ultra)}
+.sec-sym.sp-c{color:var(--sp-midnight)}
+.sec-sym.sp-d{color:var(--sp-red)}
+.door-card .sec-sym{margin:0 0 .9rem}
+/* The colophon: the twelve, named in text beside their swatches, in
+   the footer of every page — the collection credited where the site
+   honestly carries furniture, and readable without hue. */
+.spectrum-colophon{margin:2.4rem 0 0; padding-top:1.4rem; border-top:1px solid rgba(246,239,221,.28)}
+.spc-label{font-family:var(--mono); font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--paper); margin:0 0 .9rem}
+.spc-band{height:.65rem; background:var(--silk); margin:0 0 1.05rem}
+.spc-list{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.55rem 1.15rem}
+.spc-list li{display:inline-flex; align-items:center; gap:.45rem; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper)}
+.spc-sw{width:1.05rem; height:1.05rem; flex:none; border:1px solid rgba(246,239,221,.55)}
+</style>
 <style>.gei-line{margin:0 0 1.75rem}.gei-line a{text-decoration:none}.gei-line .gei-mark{font-family:Georgia,'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif; font-size:1.55em; line-height:1; color:var(--gold-hi); opacity:.8; transition:opacity .3s ease}.gei-line a:hover .gei-mark{opacity:1}</style>
 <style>.nav-more{display:inline-block; position:relative}.nav-more summary{list-style:none; cursor:pointer; color:var(--ink); font-size:.88rem; letter-spacing:.14em; text-transform:uppercase; display:inline-block; padding:.62rem 0}.nav-more summary::-webkit-details-marker{display:none}.nav-more summary::after{content:" \25BE"; color:var(--gold-ink)}.nav-more summary:hover{color:var(--gold-ink)}.nav-more-list{list-style:none; margin:0; padding:.6rem 1.1rem; position:absolute; right:0; top:100%; min-width:15rem; z-index:30; background:#fbf5e4; border:1px solid rgba(29,26,20,.25); box-shadow:0 14px 34px rgba(29,26,20,.22)}.nav-more-list li{margin:0}.nav-more-list a{display:block; padding:.42rem 0}@media (max-width:640px){.nav-more{display:block} .nav-more-list{position:static; box-shadow:none; border:0; background:transparent; padding:.1rem 0 .35rem 1rem}}</style>
 </head>
@@ -942,7 +1108,7 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
      color on the spectrum, drawn as silk. The flat gold rides in the
      stroke attribute as the fallback paint, so the rule can never
      render unpainted. Decorative only. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="silk-spectrum" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e5c158"/><stop offset=".3" stop-color="#d4af37"/><stop offset=".46" stop-color="#E8A33D"/><stop offset=".58" stop-color="#B3122E" stop-opacity=".55"/><stop offset=".7" stop-color="#9966CC" stop-opacity=".6"/><stop offset=".84" stop-color="#0F52BA" stop-opacity=".6"/><stop offset="1" stop-color="#c79e4d"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="silk-spectrum" x1="0" y1="0" x2="1" y2="0"><stop offset="0.0000" stop-color="#FFB800"/><stop offset="0.0455" stop-color="#17BEBB"/><stop offset="0.0909" stop-color="#00B36B"/><stop offset="0.1364" stop-color="#E0218A"/><stop offset="0.1818" stop-color="#7B2FF7"/><stop offset="0.2273" stop-color="#FF4E42"/><stop offset="0.2727" stop-color="#14213D"/><stop offset="0.3182" stop-color="#F3E5CF"/><stop offset="0.3636" stop-color="#39FF88"/><stop offset="0.4091" stop-color="#C6A15A"/><stop offset="0.4545" stop-color="#D90429"/><stop offset="0.5000" stop-color="#E8FF47"/><stop offset="0.5455" stop-color="#D90429"/><stop offset="0.5909" stop-color="#C6A15A"/><stop offset="0.6364" stop-color="#39FF88"/><stop offset="0.6818" stop-color="#F3E5CF"/><stop offset="0.7273" stop-color="#14213D"/><stop offset="0.7727" stop-color="#FF4E42"/><stop offset="0.8182" stop-color="#7B2FF7"/><stop offset="0.8636" stop-color="#E0218A"/><stop offset="0.9091" stop-color="#00B36B"/><stop offset="0.9545" stop-color="#17BEBB"/><stop offset="1.0000" stop-color="#FFB800"/></linearGradient></defs></svg>
 
 <header class="masthead">
   <div class="masthead-in">
@@ -963,7 +1129,7 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
   </div>
 
     <section aria-labelledby="h-residence">
-    <div class="sec-head"><span class="sec-num">01</span><h2 id="h-residence">The residency at the ground</h2><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
+    <div class="sec-head"><span class="sec-num">01</span><h2 id="h-residence" class="sp-a">The residency at the ground</h2><span class="sec-sym sp-a" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" focusable="false"><rect x="18.3" y="4.5" width="11.4" height="22" rx="5.7"/><path d="M11.8 19.5v4a12.2 12.2 0 0 0 24.4 0v-4h-5.4v4a6.8 6.8 0 0 1-13.6 0v-4z"/><rect x="21.8" y="35.2" width="4.4" height="5.8"/><rect x="14" y="41" width="20" height="4.2"/></svg></span><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
     <p>The Voice of Tomorrow — In Session is in residence at The Box Studios, 7367 Chef Menteur Hwy, New Orleans, LA 70126. The residency seats the series at the museum ground: its sessions are held here, its filming is staged here, and its episodes are seated on the house's own doors.</p>
     <p>The series and the museum stay distinct. The Box Studios is a museum of music and media with a recording studio inside it. The Voice of Tomorrow is its film series — a production of the Byron Jupiter Agency for The Box Studios — and it carries its own name, its own episodes, and its own door.</p>
     <p></p>
@@ -998,7 +1164,7 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
   </section>
 
     <section aria-labelledby="h-series">
-    <div class="sec-head"><span class="sec-num">02</span><h2 id="h-series">The series</h2><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
+    <div class="sec-head"><span class="sec-num">02</span><h2 id="h-series" class="sp-b">The series</h2><span class="sec-sym sp-b" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" focusable="false"><rect x="18.3" y="4.5" width="11.4" height="22" rx="5.7"/><path d="M11.8 19.5v4a12.2 12.2 0 0 0 24.4 0v-4h-5.4v4a6.8 6.8 0 0 1-13.6 0v-4z"/><rect x="21.8" y="35.2" width="4.4" height="5.8"/><rect x="14" y="41" width="20" height="4.2"/></svg></span><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
     <p>In its own words: “A micro-documentary series: one artist, one session, one discipline.” Each episode takes a single artist into a single session and stays with the work — the discipline of it, in the room where it happens.</p>
     <p>Episodes run short — three to five minutes — and arrive monthly. Full episodes are seated on the house's own surfaces; short teasers travel the open doors and point home.</p>
     <p></p>
@@ -1030,7 +1196,7 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
   </section>
 
     <section aria-labelledby="h-pilot">
-    <div class="sec-head"><span class="sec-num">03</span><h2 id="h-pilot">The pilot</h2><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
+    <div class="sec-head"><span class="sec-num">03</span><h2 id="h-pilot" class="sp-c">The pilot</h2><span class="sec-sym sp-c" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" focusable="false"><path d="M15 9l26 15-26 15z"/></svg></span><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
     <p>The first episode is made: “In Session: Aaniyah. at the Dew Drop Inn” — the pilot artist Aaniyah Anderson, filmed from her session at the Dew Drop Inn, New Orleans.</p>
     <p>The episode's seating is announced on the series' own door as it opens. The series' standing collection — performances gathered under its name — stands open on that door today.</p>
     <p></p>
@@ -1060,9 +1226,9 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
   </section>
 
     <section aria-labelledby="h-sessions">
-    <div class="sec-head"><span class="sec-num">04</span><h2 id="h-sessions">Sessions under its name</h2><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
+    <div class="sec-head"><span class="sec-num">04</span><h2 id="h-sessions" class="sp-d">Sessions under its name</h2><span class="sec-sym sp-d" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" focusable="false"><path d="M15 9l26 15-26 15z"/></svg></span><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
     <p>The residency runs both ways. Recording sessions at The Box are held under the series' sponsorship — a recording session sponsored by Voice of Tomorrow, at the Bucktown Attic Studios, the recording studio inside The Box Studios.</p>
-    <p>The session form is the house's standing form — one artist, one session, one discipline — whether the camera is rolling or the record light is on.</p>
+    <p>The session form is the house's standing form — one artist, one session, one discipline — whether the camera is rolling or the record light is on. The artist in session is the priority artist of the house: the room, the engineers, and the record stand behind the one in front of the microphone.</p>
     <p></p>
     <figure class="panel-art"><svg viewBox="0 0 720 460" role="img" aria-label="Schematic plan, richly worked: the session rooms at the Bucktown Attic Studios — the live room with its piano, rug, baffles and microphone; the glass between; and the control room with its monitors, console faders and equipment rack." xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="vt4-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131838"/><stop offset="0.55" stop-color="#0B1026"/><stop offset="1" stop-color="#050814"/></linearGradient>
@@ -1095,10 +1261,10 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
   </section>
 
     <section aria-labelledby="h-door">
-    <div class="sec-head"><span class="sec-num">05</span><h2 id="h-door">Its own door</h2><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2 id="h-door" class="sp-c">Its own door</h2><span class="sec-sym sp-c" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" focusable="false"><path d="M12.5 43V21a11.5 11.5 0 0 1 23 0v22h-6.8V21a4.7 4.7 0 0 0-9.4 0v22z"/><circle cx="31.5" cy="27" r="2.1" fill="#F3E5CF"/></svg></span><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
     <p>The series keeps its own door: its standing collection stands open on YouTube, under its own name — The Voice of Tomorrow — In Session.</p>
     <p>Questions about the series come to The Box Studios, through its two doors. Questions about the ground itself come the same way.</p>
-    <p><p class="door-card"><a class="door-link" href="https://www.youtube.com/playlist?list=PLNOi4RTQJEFs">Watch the series — The Voice of Tomorrow — In Session</a><span class="door-note"> — the series' own collection on YouTube: its performances and episodes under one name.</span></p></p>
+    <p><p class="door-card"><span class="sec-sym sp-c" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" focusable="false"><path d="M12.5 43V21a11.5 11.5 0 0 1 23 0v22h-6.8V21a4.7 4.7 0 0 0-9.4 0v22z"/><circle cx="31.5" cy="27" r="2.1" fill="#F3E5CF"/></svg></span><a class="door-link" href="https://www.youtube.com/playlist?list=PLNOi4RTQJEFs">Watch the series — The Voice of Tomorrow — In Session</a><span class="door-note"> — the series' own collection on YouTube: its performances and episodes under one name.</span></p></p>
     <figure class="panel-art"><svg viewBox="0 0 720 460" role="img" aria-label="Diagram in depth, richly worked: a paneled door in a brick wall, lit from within — its window is a film frame with sprocket holes and a play mark, warm light spilling under the door onto the stone step." xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="vt5-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131838"/><stop offset="0.55" stop-color="#0B1026"/><stop offset="1" stop-color="#050814"/></linearGradient>
 <radialGradient id="vt5-bg" cx="0.5" cy="0.40" r="0.78"><stop offset="0" stop-color="#F5B81D" stop-opacity="0.20"/><stop offset="0.55" stop-color="#F5B81D" stop-opacity="0.06"/><stop offset="1" stop-color="#F5B81D" stop-opacity="0"/></radialGradient>
@@ -1127,7 +1293,7 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
   </section>
 
     <section aria-labelledby="h-gasa-gasa">
-    <div class="sec-head"><span class="sec-num">06</span><h2 id="h-gasa-gasa">The night at Gasa Gasa — the film</h2><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
+    <div class="sec-head"><span class="sec-num">06</span><h2 id="h-gasa-gasa" class="sp-b">The night at Gasa Gasa — the film</h2><span class="sec-sym sp-b" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" focusable="false"><rect x="6" y="9" width="36" height="30" rx="2"/><path d="M20.5 17.5L32 24l-11.5 6.5z" fill="#F3E5CF"/><g fill="#F3E5CF"><rect x="9.5" y="13" width="3.4" height="4.6"/><rect x="9.5" y="21.8" width="3.4" height="4.6"/><rect x="9.5" y="30.5" width="3.4" height="4.6"/><rect x="35.1" y="13" width="3.4" height="4.6"/><rect x="35.1" y="21.8" width="3.4" height="4.6"/><rect x="35.1" y="30.5" width="3.4" height="4.6"/></g></svg></span><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
     <p>November 22, 2026. Aaniyah Anderson headlined Spinning Soul at Gasa Gasa, 4920 Freret Street, presented by Howl Entertainment — and the camera stayed with her. The whole night, as it happened — the full performance film:</p>
     <p><span style="display:block;position:relative;padding-top:56.25%;margin:8px 0 4px;"><iframe src="https://drive.google.com/file/d/1UljHBzN7Qae7Fg3jxRUqIRXtkd9w7rcX/preview" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen title="The Voice of Tomorrow: In Session — Aaniyah Anderson, Live at Gasa Gasa, November 22, 2026 (full film)"></iframe></span></p>
     <p>Byron Jupiter Agency, documenting The Voice of Tomorrow — Aaniyah Anderson. The moments before the performance are a document of their own: <a href="/before-the-show.html">Before the Show</a>.</p>
@@ -1168,13 +1334,13 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
 
 
   <section aria-labelledby="h-next">
-    <div class="sec-head"><span class="sec-num">07</span><h2 id="h-next">The ground, in full</h2><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
+    <div class="sec-head"><span class="sec-num">07</span><h2 id="h-next" class="sp-a">The ground, in full</h2><span class="sec-sym sp-a" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" focusable="false"><path d="M12.5 43V21a11.5 11.5 0 0 1 23 0v22h-6.8V21a4.7 4.7 0 0 0-9.4 0v22z"/><circle cx="31.5" cy="27" r="2.1" fill="#F3E5CF"/></svg></span><svg class="lm2-rule" viewBox="0 112 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="#c79e4d" stroke-width="27" stroke-linecap="round" opacity=".13"/><path d="M 0 163.6 L 34.3 168.4 L 68.6 171.9 L 102.9 173.7 L 137.1 173.8 L 171.4 172.1 L 205.7 168.7 L 240 164 L 274.3 158.2 L 308.6 151.8 L 342.9 145.2 L 377.1 139 L 411.4 133.6 L 445.7 129.5 L 480 126.9 L 514.3 126 L 548.6 126.9 L 582.9 129.5 L 617.1 133.7 L 651.4 139.1 L 685.7 145.3 L 720 151.8 L 754.3 158.3 L 788.6 164 L 822.9 168.8 L 857.1 172.1 L 891.4 173.8 L 925.7 173.7 L 960 171.9 L 994.3 168.4 L 1028.6 163.5 L 1062.9 157.6 L 1097.1 151.1 L 1131.4 144.6 L 1165.7 138.5 L 1200 133.2" fill="none" stroke="url(#silk-spectrum) #c79e4d" stroke-width="13" stroke-linecap="round"/><path d="M16 150.6 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/><path d="M1184 120.2 l13 13 -13 13 -13 -13 Z" fill="#c79e4d" opacity=".85"/></svg></div>
     <p class="cta-line">The premises — the building, the garden lot, and the exhibition ground — are described on <a href="/the-ground.html">The Ground page</a>.</p>
     <p class="legal">This page describes a residency at one ground. The Voice of Tomorrow — In Session is a production of the Byron Jupiter Agency for The Box Studios. The Box Studios is a business, not a charity, and gifts to The Box Studios are not tax-deductible contributions.</p>
   </section>
   <div class="give-card">
     <p class="give-kicker">GIVEN FREELY — RECEIVED WITH THANKS</p>
-    <p class="door-card"><a class="door-link" href="https://www.paypal.com/donate/?hosted_button_id=77MVAMJ3YXMRQ">Support the Studio — Give through PayPal</a><span class="door-note"> — you set the amount on PayPal's own page, and the receipt reads THE BOX STUDIOS. Every gift is recorded at the desk, with thanks.</span><img class="pp-mark" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAgICAgJCAkKCgkNDgwODRMREBARExwUFhQWFBwrGx8bGx8bKyYuJSMlLiZENS8vNUROQj5CTl9VVV93cXecnNEBCAgICAkICQoKCQ0ODA4NExEQEBETHBQWFBYUHCsbHxsbHxsrJi4lIyUuJkQ1Ly81RE5CPkJOX1VVX3dxd5yc0f/AABEIADAATAMBIgACEQEDEQH/xACFAAACAwEBAQAAAAAAAAAAAAAEBQACBgcIAxAAAQMCAwUGBAYDAAAAAAAAAQIDBAAFBhESEyExQbEUJDRjc5IiUVRxBxUWI0LCYZTSAQABBQEAAAAAAAAAAAAAAAAAAQIDBAUGEQACAgMAAgEFAAAAAAAAAAABAgADBBESMUFRBWFxgaH/2gAMAwEAAhEDEQA/AO6MMRjGYJYbJLaczpHyogx4nKO17BUjnucceUjpV6IShjxOUdr2CvitqI22pa2WkpSCVEpG4CiaQYqlIiYavTyvpFoT93BoFORSzqo9kCIx0pPwIk/XWA/rkf6rv/NHW3EuFLq+I8OXHW8eCC2WyftrAryotemirc+8mfDW1mHEvIUkjcQQc623+l44BC2P16meMuwDplXkeZ7KMeJyjtewVDHico7XsFDQpbUyIxJbz0OICgDxH+KMrDIIJBGiDozQVgyhgdgjYMoY8TlHa9gpBd0NokoDaEpBbByAAHE1oqR37xjfpDqaSLHMc9zjjykdKvVI57nHHlI6VeiElc9/E2XsMKutfUSGmv7/ANa6FWTxXhkYkiRoxmqYDTu0OSNYJyyqbGZEvqZzpQwJkdoY1uF8kTzdCs4ms7VTxRkopAAzrWWXDCy8nskdx507tZG5OfStIzg24wnxCaaddZDmW3KQkEHnXba3crPqpFZqCOzAne/E52nDysyzJS62yulH0FC66H5gNviJhQY0VO/ZthJPzPM0dUqVzrEsSxOyTszpFUIqqo0AABJSO/eMb9IdTTykd+8Y36Q6mkjo5jnucceUjpV6EjyI+wYSX2wQ2kEFQogSInOQ17xRCc2xlKnrvdpgQ1TyOzvvOtwndktfJFLIuLL7aLZIYmMMvv25CBKW/IycWt45oSjjq0iun5W3tQl937Rs9ntfh16M89OfyoOTbcOy3lvyYcF55QALjiUKJAq4l9XCVvSCoH7J3IGqfpmV9EzOLxfNTPctQtgNwLjAYb1nQpDidalqPIIoNqXdluvXBtyZsWpjjilbT9nYI36Ak8TWtj2+2MXSZdDK2kl9CUZuLSQ2hP8ABAHAUe3+XNMllsx0tb/gBSE7+O6lTJpqB4pBJAB3/ZWyMS28pu4qFJI18+pkZmJJhiuoLDTZchKeStt3UpAV8KfsczWziIWiLHQ4pSlpaSFFRzJIHEmgEwrGgECPDAIyOQRvAOeRpsJETnIa94qO+yllVaq+dEkx+NRkI7Pfd2SoA+0vSO/eMb9IdTTkSInOQ17xSC7rbXJQW1pUA2BmCDzNVpdn/9k=" alt="PayPal" width="38" height="24"></p>
+    <p class="door-card"><span class="sec-sym sp-c" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" focusable="false"><path d="M12.5 43V21a11.5 11.5 0 0 1 23 0v22h-6.8V21a4.7 4.7 0 0 0-9.4 0v22z"/><circle cx="31.5" cy="27" r="2.1" fill="#F3E5CF"/></svg></span><a class="door-link" href="https://www.paypal.com/donate/?hosted_button_id=77MVAMJ3YXMRQ">Support the Studio — Give through PayPal</a><span class="door-note"> — you set the amount on PayPal's own page, and the receipt reads THE BOX STUDIOS. Every gift is recorded at the desk, with thanks.</span><img class="pp-mark" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAgICAgJCAkKCgkNDgwODRMREBARExwUFhQWFBwrGx8bGx8bKyYuJSMlLiZENS8vNUROQj5CTl9VVV93cXecnNEBCAgICAkICQoKCQ0ODA4NExEQEBETHBQWFBYUHCsbHxsbHxsrJi4lIyUuJkQ1Ly81RE5CPkJOX1VVX3dxd5yc0f/AABEIADAATAMBIgACEQEDEQH/xACFAAACAwEBAQAAAAAAAAAAAAAEBQACBgcIAxAAAQMCAwUGBAYDAAAAAAAAAQIDBAAFBhESEyExQbEUJDRjc5IiUVRxBxUWI0LCYZTSAQABBQEAAAAAAAAAAAAAAAAAAQIDBAUGEQACAgMAAgEFAAAAAAAAAAABAgADBBESMUFRBWFxgaH/2gAMAwEAAhEDEQA/AO6MMRjGYJYbJLaczpHyogx4nKO17BUjnucceUjpV6IShjxOUdr2CvitqI22pa2WkpSCVEpG4CiaQYqlIiYavTyvpFoT93BoFORSzqo9kCIx0pPwIk/XWA/rkf6rv/NHW3EuFLq+I8OXHW8eCC2WyftrAryotemirc+8mfDW1mHEvIUkjcQQc623+l44BC2P16meMuwDplXkeZ7KMeJyjtewVDHico7XsFDQpbUyIxJbz0OICgDxH+KMrDIIJBGiDozQVgyhgdgjYMoY8TlHa9gpBd0NokoDaEpBbByAAHE1oqR37xjfpDqaSLHMc9zjjykdKvVI57nHHlI6VeiElc9/E2XsMKutfUSGmv7/ANa6FWTxXhkYkiRoxmqYDTu0OSNYJyyqbGZEvqZzpQwJkdoY1uF8kTzdCs4ms7VTxRkopAAzrWWXDCy8nskdx507tZG5OfStIzg24wnxCaaddZDmW3KQkEHnXba3crPqpFZqCOzAne/E52nDysyzJS62yulH0FC66H5gNviJhQY0VO/ZthJPzPM0dUqVzrEsSxOyTszpFUIqqo0AABJSO/eMb9IdTTykd+8Y36Q6mkjo5jnucceUjpV6EjyI+wYSX2wQ2kEFQogSInOQ17xRCc2xlKnrvdpgQ1TyOzvvOtwndktfJFLIuLL7aLZIYmMMvv25CBKW/IycWt45oSjjq0iun5W3tQl937Rs9ntfh16M89OfyoOTbcOy3lvyYcF55QALjiUKJAq4l9XCVvSCoH7J3IGqfpmV9EzOLxfNTPctQtgNwLjAYb1nQpDidalqPIIoNqXdluvXBtyZsWpjjilbT9nYI36Ak8TWtj2+2MXSZdDK2kl9CUZuLSQ2hP8ABAHAUe3+XNMllsx0tb/gBSE7+O6lTJpqB4pBJAB3/ZWyMS28pu4qFJI18+pkZmJJhiuoLDTZchKeStt3UpAV8KfsczWziIWiLHQ4pSlpaSFFRzJIHEmgEwrGgECPDAIyOQRvAOeRpsJETnIa94qO+yllVaq+dEkx+NRkI7Pfd2SoA+0vSO/eMb9IdTTkSInOQ17xSC7rbXJQW1pUA2BmCDzNVpdn/9k=" alt="PayPal" width="38" height="24"></p>
     <p class="give-honest">A gift is a gift. It buys nothing, books nothing, and promises nothing — on either side. The Box Studios is a business, not a charity, so a gift here is not a tax-deductible contribution.</p>
   </div>
 </main>
@@ -1193,6 +1359,7 @@ nav .nav-list a.give-nav::after{left:.85rem; right:.85rem}
     <p class="give-line"><a href="https://www.paypal.com/donate/?hosted_button_id=77MVAMJ3YXMRQ">Support the studio — Give through PayPal</a></p>
     <p class="trust-line"><img class="trust-seal" src="/assets/bos-seal.png" alt="Box OS seal" width="26" height="26"> <img class="pp-mark" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAgICAgJCAkKCgkNDgwODRMREBARExwUFhQWFBwrGx8bGx8bKyYuJSMlLiZENS8vNUROQj5CTl9VVV93cXecnNEBCAgICAkICQoKCQ0ODA4NExEQEBETHBQWFBYUHCsbHxsbHxsrJi4lIyUuJkQ1Ly81RE5CPkJOX1VVX3dxd5yc0f/AABEIADAATAMBIgACEQEDEQH/xACFAAACAwEBAQAAAAAAAAAAAAAEBQACBgcIAxAAAQMCAwUGBAYDAAAAAAAAAQIDBAAFBhESEyExQbEUJDRjc5IiUVRxBxUWI0LCYZTSAQABBQEAAAAAAAAAAAAAAAAAAQIDBAUGEQACAgMAAgEFAAAAAAAAAAABAgADBBESMUFRBWFxgaH/2gAMAwEAAhEDEQA/AO6MMRjGYJYbJLaczpHyogx4nKO17BUjnucceUjpV6IShjxOUdr2CvitqI22pa2WkpSCVEpG4CiaQYqlIiYavTyvpFoT93BoFORSzqo9kCIx0pPwIk/XWA/rkf6rv/NHW3EuFLq+I8OXHW8eCC2WyftrAryotemirc+8mfDW1mHEvIUkjcQQc623+l44BC2P16meMuwDplXkeZ7KMeJyjtewVDHico7XsFDQpbUyIxJbz0OICgDxH+KMrDIIJBGiDozQVgyhgdgjYMoY8TlHa9gpBd0NokoDaEpBbByAAHE1oqR37xjfpDqaSLHMc9zjjykdKvVI57nHHlI6VeiElc9/E2XsMKutfUSGmv7/ANa6FWTxXhkYkiRoxmqYDTu0OSNYJyyqbGZEvqZzpQwJkdoY1uF8kTzdCs4ms7VTxRkopAAzrWWXDCy8nskdx507tZG5OfStIzg24wnxCaaddZDmW3KQkEHnXba3crPqpFZqCOzAne/E52nDysyzJS62yulH0FC66H5gNviJhQY0VO/ZthJPzPM0dUqVzrEsSxOyTszpFUIqqo0AABJSO/eMb9IdTTykd+8Y36Q6mkjo5jnucceUjpV6EjyI+wYSX2wQ2kEFQogSInOQ17xRCc2xlKnrvdpgQ1TyOzvvOtwndktfJFLIuLL7aLZIYmMMvv25CBKW/IycWt45oSjjq0iun5W3tQl937Rs9ntfh16M89OfyoOTbcOy3lvyYcF55QALjiUKJAq4l9XCVvSCoH7J3IGqfpmV9EzOLxfNTPctQtgNwLjAYb1nQpDidalqPIIoNqXdluvXBtyZsWpjjilbT9nYI36Ak8TWtj2+2MXSZdDK2kl9CUZuLSQ2hP8ABAHAUe3+XNMllsx0tb/gBSE7+O6lTJpqB4pBJAB3/ZWyMS28pu4qFJI18+pkZmJJhiuoLDTZchKeStt3UpAV8KfsczWziIWiLHQ4pSlpaSFFRzJIHEmgEwrGgECPDAIyOQRvAOeRpsJETnIa94qO+yllVaq+dEkx+NRkI7Pfd2SoA+0vSO/eMb9IdTTkSInOQ17xSC7rbXJQW1pUA2BmCDzNVpdn/9k=" alt="PayPal" width="38" height="24">Secure connection — giving and payment run through PayPal</p>
     <p class="gei-line"><a href="/art-skill-performance.html" aria-label="Art Skill Performance" title="Art Skill Performance"><span class="gei-mark" aria-hidden="true">芸</span></a></p>
+    <div class="spectrum-colophon"><p class="spc-label">The Astounding Colors — the spectrum of this house, from The Creators Playhouse</p><div class="spc-band" aria-hidden="true"></div><ul class="spc-list"><li><span class="spc-sw" style="background:#FFB800" aria-hidden="true"></span>Jupiter Gold</li><li><span class="spc-sw" style="background:#17BEBB" aria-hidden="true"></span>Haint Blue</li><li><span class="spc-sw" style="background:#00B36B" aria-hidden="true"></span>Bayou Emerald</li><li><span class="spc-sw" style="background:#E0218A" aria-hidden="true"></span>Second Line Magenta</li><li><span class="spc-sw" style="background:#7B2FF7" aria-hidden="true"></span>Ultraviolet Brass</li><li><span class="spc-sw" style="background:#FF4E42" aria-hidden="true"></span>Creole Coral</li><li><span class="spc-sw" style="background:#14213D" aria-hidden="true"></span>Midnight Quarter</li><li><span class="spc-sw" style="background:#F3E5CF" aria-hidden="true"></span>Dark Vanilla</li><li><span class="spc-sw" style="background:#39FF88" aria-hidden="true"></span>Neon Gospel</li><li><span class="spc-sw" style="background:#C6A15A" aria-hidden="true"></span>Onyx Brass</li><li><span class="spc-sw" style="background:#D90429" aria-hidden="true"></span>Congo Square Red</li><li><span class="spc-sw" style="background:#E8FF47" aria-hidden="true"></span>Laser Lemon</li></ul></div>
     <p><a href="/legal.html">Legal</a> · <a href="#main">Back to the top</a></p>
   </div>
 </footer>
