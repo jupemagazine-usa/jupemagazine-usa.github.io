@@ -268,6 +268,75 @@
   }
   .fact-card p{ margin:0; font-size:.99rem; color:var(--vanilla-dim); transform:translateZ(14px); }
 
+  /* ---------- check the facts ---------- */
+  .check-btn{
+    font-family:var(--sans); font-weight:700; font-size:.76rem;
+    letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); background:transparent;
+    border:1px solid var(--line); border-radius:999px;
+    padding:.55rem .95rem; margin-top:1rem; min-height:2.5rem;
+    display:inline-flex; align-items:center; gap:.45rem;
+    cursor:pointer; transform:translateZ(18px);
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .check-btn:hover{ background:var(--gold-soft); }
+  .check-btn:active{ transform:translateZ(18px) scale(.96); }
+  .check-btn .cb-arrow{ display:inline-block; transition:transform .25s ease; }
+  .check-btn[aria-expanded="true"] .cb-arrow{ transform:rotate(90deg); }
+  .fact-card.checked{ border-color:rgba(255,184,0,.6); box-shadow:0 0 22px rgba(255,184,0,.13); }
+  .fact-card.checked .check-btn{ background:var(--gold); color:#0A1220; border-color:var(--gold); }
+  .proof{
+    margin-top:1rem; padding-top:1rem;
+    border-top:1px solid var(--line-soft);
+    transform:translateZ(12px);
+  }
+  .proof.open{ animation:verdictIn .45s ease; }
+  .proof .proof-tag{
+    font-family:var(--sans); font-weight:700; font-size:.7rem;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--gold);
+    margin:0 0 .4rem;
+  }
+  .proof .proof-line{
+    font-family:var(--serif); font-style:italic; font-size:1.02rem;
+    color:var(--vanilla); margin:0 0 .6rem; transform:none;
+  }
+  .proof .proof-link{
+    font-family:var(--sans); font-weight:600; font-size:.86rem;
+    color:var(--gold); text-decoration:none;
+  }
+  .proof .proof-link:hover{ text-decoration:underline; }
+  .check-meter{ margin:1.5rem 0 .2rem; }
+  .cm-track{
+    height:6px; border-radius:999px;
+    background:rgba(255,184,0,.12); overflow:hidden;
+  }
+  .cm-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg, var(--gold-deep), var(--gold));
+    border-radius:999px;
+    transition:width .5s ease;
+  }
+  .cm-text{
+    font-family:var(--sans); font-size:.84rem; color:var(--vanilla-dim);
+    margin:.55rem 0 0; letter-spacing:.04em; max-width:none;
+  }
+  .cm-text b{ color:var(--gold); }
+  .completion{
+    border:1px solid var(--gold); border-radius:12px;
+    background:linear-gradient(160deg, rgba(255,184,0,.10), rgba(255,184,0,.03) 60%), var(--panel-2);
+    padding:1.6rem 1.4rem; margin:1.5rem 0 .5rem; text-align:center;
+  }
+  .completion.show{ animation:verdictIn .5s ease; }
+  .completion .diamond{ display:block; margin:0 auto 1rem; }
+  .completion h3{
+    font-family:var(--serif); font-weight:700; font-size:1.5rem;
+    color:var(--gold); margin:0 0 .6rem;
+  }
+  .completion p{ color:var(--vanilla-dim); margin:0 auto .6rem; }
+  .completion p:last-child{ margin-bottom:0; }
+  .completion .comp-sign{ color:var(--vanilla); }
+  .completion .comp-sign strong{ color:var(--gold); }
+
   /* ---------- lesson / media ---------- */
   .lesson-grid{
     display:grid; gap:1.6rem; grid-template-columns:1fr; align-items:start;
@@ -463,6 +532,9 @@
     .tilt{ transition:none; }
     .diamond.shimmer{ animation:none; }
     .verdict.show{ animation:none; }
+    .proof.open{ animation:none; }
+    .completion.show{ animation:none; }
+    .cm-fill{ transition:none; }
   }
 </style>
 </head>
@@ -555,22 +627,58 @@
         <p class="big">Jan 1, 2027</p>
         <h3>Issuing Begins</h3>
         <p>The OMV starts issuing VIP stickers at renewal, at purchase, or with a new license plate.</p>
+        <button class="check-btn" type="button" data-check aria-expanded="false"><span class="cb-label">Check this fact</span><span class="cb-arrow" aria-hidden="true">→</span></button>
+        <div class="proof" hidden>
+          <p class="proof-tag">Show Me</p>
+          <p class="proof-line">&ldquo;The Office of Motor Vehicles begins issuing the stickers January 1, 2027, when you renew a registration, buy a vehicle, or get a new license plate.&rdquo;</p>
+          <a class="proof-link" href="https://www.legis.la.gov/legis/Law.aspx?d=1486945" target="_blank" rel="noopener">Read it in the statute — R.S. 32:1304.1 →</a>
+        </div>
       </article></div>
       <div class="tilt-wrap reveal reveal-d1"><article class="fact-card tilt" data-tilt>
         <p class="big">$6</p>
         <h3>Per Year</h3>
         <p>The fee is six dollars a year, included in your registration — not paid by scanning anything.</p>
+        <button class="check-btn" type="button" data-check aria-expanded="false"><span class="cb-label">Check this fact</span><span class="cb-arrow" aria-hidden="true">→</span></button>
+        <div class="proof" hidden>
+          <p class="proof-tag">Show Me</p>
+          <p class="proof-line">&ldquo;The fee is $6 per year, included in registration.&rdquo;</p>
+          <a class="proof-link" href="https://www.legis.la.gov/legis/Law.aspx?d=1486945" target="_blank" rel="noopener">Read it in the statute — R.S. 32:1304.1 →</a>
+        </div>
       </article></div>
       <div class="tilt-wrap reveal reveal-d2"><article class="fact-card tilt" data-tilt>
         <p class="big">VIN only</p>
         <h3>What a Scan Shows</h3>
         <p>The QR code carries the vehicle's VIN. A scan shows the VIN only — nothing personal.</p>
+        <button class="check-btn" type="button" data-check aria-expanded="false"><span class="cb-label">Check this fact</span><span class="cb-arrow" aria-hidden="true">→</span></button>
+        <div class="proof" hidden>
+          <p class="proof-tag">Show Me</p>
+          <p class="proof-line">&ldquo;A scan shows the VIN only — no personally identifiable information.&rdquo;</p>
+          <a class="proof-link" href="https://www.legis.la.gov/legis/Law.aspx?d=1486945" target="_blank" rel="noopener">Read it in the statute — R.S. 32:1304.1 →</a>
+        </div>
       </article></div>
       <div class="tilt-wrap reveal reveal-d3"><article class="fact-card tilt" data-tilt>
         <p class="big">Passenger side</p>
         <h3>Where It Goes</h3>
         <p>Outside of the windshield, bottom passenger side, clear of the wiper.</p>
+        <button class="check-btn" type="button" data-check aria-expanded="false"><span class="cb-label">Check this fact</span><span class="cb-arrow" aria-hidden="true">→</span></button>
+        <div class="proof" hidden>
+          <p class="proof-tag">Show Me</p>
+          <p class="proof-line">&ldquo;Outside of the windshield, bottom passenger side, clear of the wiper.&rdquo;</p>
+          <a class="proof-link" href="https://www.legis.la.gov/legis/Law.aspx?d=1486945" target="_blank" rel="noopener">Read it in the statute — R.S. 32:1304.1 →</a>
+        </div>
       </article></div>
+    </div>
+
+    <div class="check-meter" aria-live="polite">
+      <div class="cm-track"><div class="cm-fill" id="checkFill"></div></div>
+      <p class="cm-text" id="checkText">Tap a card above and check its fact against the source — <b>0 of 4 checked</b></p>
+    </div>
+
+    <div class="completion" id="completion" hidden>
+      <span class="diamond" id="compDiamond" aria-hidden="true"></span>
+      <h3>Every fact — checked.</h3>
+      <p>You did not take this page's word for anything. You checked each claim against its source — the same habit that checks a code before it is scanned.</p>
+      <p class="comp-sign"><strong>Actual facts.</strong> — Morgan Washington</p>
     </div>
 
     <p class="sources-label reveal">Read the law &amp; the reporting</p>
@@ -943,6 +1051,51 @@
       verdict.classList.add("show");
     });
   });
+
+  /* ---------- check the facts ---------- */
+  var checkBtns = document.querySelectorAll("[data-check]");
+  var checkFill = document.getElementById("checkFill");
+  var checkText = document.getElementById("checkText");
+  var completion = document.getElementById("completion");
+  var checkedCount = 0;
+  function updateMeter(){
+    var total = checkBtns.length;
+    if (checkFill) checkFill.style.width = (total ? (checkedCount / total) * 100 : 0) + "%";
+    if (checkText) {
+      checkText.innerHTML = (checkedCount === total && total > 0)
+        ? "Every fact on this page, checked against its source — <b>" + checkedCount + " of " + total + " checked</b>"
+        : "Tap a card above and check its fact against the source — <b>" + checkedCount + " of " + total + " checked</b>";
+    }
+    if (completion && total > 0 && checkedCount === total) {
+      completion.hidden = false;
+      completion.classList.add("show");
+      var cd = document.getElementById("compDiamond");
+      if (cd && !reduced) {
+        cd.classList.remove("shimmer");
+        void cd.offsetWidth;
+        cd.classList.add("shimmer");
+      }
+    }
+  }
+  checkBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".fact-card");
+      var proof = card ? card.querySelector(".proof") : null;
+      if (!proof) return;
+      var open = proof.hidden;
+      proof.hidden = !open;
+      proof.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (card && !card.classList.contains("checked")) {
+        card.classList.add("checked");
+        var label = btn.querySelector(".cb-label");
+        if (label) label.textContent = "Fact checked ✓";
+        checkedCount++;
+        updateMeter();
+      }
+    });
+  });
+  updateMeter();
 
   /* ---------- nav active state ---------- */
   var navLinks = document.querySelectorAll(".topnav a[data-nav]");
