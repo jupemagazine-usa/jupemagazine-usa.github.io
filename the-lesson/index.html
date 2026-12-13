@@ -283,6 +283,11 @@
   .check-btn:active{ transform:translateZ(18px) scale(.96); }
   .check-btn .cb-arrow{ display:inline-block; transition:transform .25s ease; }
   .check-btn[aria-expanded="true"] .cb-arrow{ transform:rotate(90deg); }
+  /* blur until touched — the touch that checks the fact clears it (class added by JS only, so no-JS stays readable) */
+  .fact-card .big, .fact-card h3, .fact-card > p{ transition:filter .45s ease; }
+  .fact-card.blurred .big, .fact-card.blurred h3, .fact-card.blurred > p{
+    filter:blur(7px); -webkit-user-select:none; user-select:none;
+  }
   .fact-card.checked{ border-color:rgba(255,184,0,.6); box-shadow:0 0 22px rgba(255,184,0,.13); }
   .fact-card.checked .check-btn{ background:var(--gold); color:#0A1220; border-color:var(--gold); }
   .proof{
@@ -535,6 +540,7 @@
     .proof.open{ animation:none; }
     .completion.show{ animation:none; }
     .cm-fill{ transition:none; }
+    .fact-card .big, .fact-card h3, .fact-card > p{ transition:none; }
   }
 </style>
 </head>
@@ -1078,10 +1084,13 @@
     }
   }
   checkBtns.forEach(function(btn){
+    var startCard = btn.closest(".fact-card");
+    if (startCard) startCard.classList.add("blurred");
     btn.addEventListener("click", function(){
       var card = btn.closest(".fact-card");
       var proof = card ? card.querySelector(".proof") : null;
       if (!proof) return;
+      if (card) card.classList.remove("blurred");
       var open = proof.hidden;
       proof.hidden = !open;
       proof.classList.toggle("open", open);
