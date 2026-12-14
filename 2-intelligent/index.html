@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>2 Intelligent — A Tribute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --field: #050814;
+        --field-2: #0a0f24;
+        --gold: #D4AF6A;
+        --gold-deep: #c79e4d;
+        --gold-bright: #f5a524;
+        --cream: #f0ebde;
+        --cream-dim: rgba(240, 235, 222, 0.72);
+        --cream-faint: rgba(240, 235, 222, 0.5);
+        --line: rgba(212, 175, 106, 0.32);
+        --line-soft: rgba(212, 175, 106, 0.16);
+        --reader-size: 1.14rem;
+        --bottom-padding: 0px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--field);
+        color: var(--cream);
+        font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+        min-height: 100vh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, a { min-height: 2.25rem; }
+
+      /* ---------- Progress ---------- */
+      .progress-track {
+        position: fixed; top: 0; left: 0; right: 0; height: 4px;
+        background: rgba(212, 175, 106, 0.14); z-index: 40;
+      }
+      .progress-fill {
+        height: 100%; width: 0%;
+        background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-bright));
+        transition: width 0.45s ease;
+      }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 30;
+        display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+        padding: 0.65rem 1rem;
+        background: rgba(5, 8, 20, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .toolbar .brand {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700; letter-spacing: 0.14em; font-size: 0.82rem;
+        color: var(--gold); text-transform: uppercase; white-space: nowrap;
+      }
+      .toolbar .tools { display: flex; align-items: center; gap: 0.35rem; }
+      .tool-btn {
+        appearance: none; border: 1px solid var(--line); background: transparent;
+        color: var(--cream); font-family: "EB Garamond", Georgia, serif;
+        font-size: 1rem; line-height: 1; cursor: pointer;
+        min-width: 2.5rem; padding: 0.45rem 0.6rem; border-radius: 3px;
+      }
+      .tool-btn:hover, .tool-btn:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+      .tool-btn.wide { font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.45rem 0.8rem; }
+
+      /* ---------- Pages ---------- */
+      .stage { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem 6rem; }
+      .page { display: none; padding-top: 2.6rem; animation: pageIn 0.4s ease both; }
+      .page.active { display: block; }
+      @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .page { animation: none; }
+        .progress-fill { transition: none; }
+      }
+
+      .chapter-mark {
+        font-size: 0.8rem; letter-spacing: 0.34em; text-transform: uppercase;
+        color: var(--gold-deep); margin: 0 0 0.9rem;
+      }
+      h1.title, h2.title {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 900; line-height: 1.08; margin: 0 0 0.6rem; color: var(--cream);
+      }
+      h1.title { font-size: clamp(2.6rem, 9vw, 4.6rem); letter-spacing: 0.01em; }
+      h2.title { font-size: clamp(1.9rem, 6.4vw, 3rem); }
+      .dateline {
+        font-size: 1rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--gold); margin: 0 0 1.6rem;
+      }
+      .rule { width: 4.5rem; height: 2px; background: var(--gold); margin: 1.4rem 0 1.8rem; }
+      .rule.center { margin-left: auto; margin-right: auto; }
+
+      .body-text { font-size: var(--reader-size); line-height: 1.78; color: var(--cream); }
+      .body-text p { margin: 0 0 1.25em; }
+      .body-text p:first-of-type::first-letter {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 2.6em; line-height: 0.9; float: left;
+        padding: 0.06em 0.14em 0 0; color: var(--gold);
+      }
+      .cover .body-text p:first-of-type::first-letter,
+      .plain .body-text p:first-of-type::first-letter { font-size: inherit; float: none; padding: 0; color: inherit; font-family: inherit; }
+      .standfirst { font-size: calc(var(--reader-size) * 1.08); font-style: italic; color: var(--cream-dim); }
+
+      /* Cover */
+      .cover { text-align: center; padding-top: 3.4rem; }
+      .cover .frame {
+        border: 1px solid var(--line); padding: 3rem 1.6rem 2.6rem; position: relative;
+      }
+      .cover .frame::before {
+        content: ""; position: absolute; inset: 7px; border: 1px solid var(--line-soft); pointer-events: none;
+      }
+      .cover .over {
+        font-size: 0.82rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold-deep); margin: 0 0 1.2rem;
+      }
+      .cover h1.title { color: var(--gold); }
+      .cover .byline {
+        font-size: 1.05rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--cream); margin: 0.4rem 0 0;
+      }
+      .cover .frame .body-text { text-align: left; margin-top: 2rem; }
+      .cover .standard {
+        font-family: "Playfair Display", Georgia, serif; font-style: italic;
+        font-size: calc(var(--reader-size) * 1.12); color: var(--gold); text-align: center; margin-top: 1.6rem;
+      }
+
+      /* Contents */
+      .toc-list { list-style: none; margin: 0; padding: 0; }
+      .toc-list li { border-bottom: 1px solid var(--line-soft); }
+      .toc-list button {
+        appearance: none; background: none; border: none; width: 100%; cursor: pointer;
+        display: flex; align-items: baseline; gap: 1rem; text-align: left;
+        padding: 0.85rem 0.2rem; color: var(--cream);
+        font-family: "EB Garamond", Georgia, serif;
+      }
+      .toc-list button:hover .toc-name, .toc-list button:focus-visible .toc-name { color: var(--gold); }
+      .toc-num {
+        font-family: "Playfair Display", Georgia, serif; color: var(--gold-deep);
+        font-size: 0.95rem; min-width: 2rem; text-align: right;
+      }
+      .toc-name { font-size: 1.18rem; letter-spacing: 0.04em; }
+      .toc-note { margin-left: auto; font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream-faint); white-space: nowrap; }
+      .toc-group {
+        font-size: 0.78rem; letter-spacing: 0.34em; text-transform: uppercase;
+        color: var(--gold); margin: 1.8rem 0 0.2rem;
+      }
+      .toc-group:first-child { margin-top: 0.4rem; }
+
+      /* Official source link */
+      .source-link {
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        margin-top: 0.6rem; padding: 0.7rem 1.1rem;
+        border: 1px solid var(--gold); color: var(--gold);
+        text-decoration: none; font-size: 1.02rem; letter-spacing: 0.06em;
+      }
+      .source-link:hover, .source-link:focus-visible { background: rgba(212, 175, 106, 0.1); color: var(--gold-bright); outline: none; }
+      .source-link .arrow { font-family: "Playfair Display", Georgia, serif; }
+      .source-host { display: block; margin-top: 0.45rem; font-size: 0.92rem; color: var(--cream-faint); letter-spacing: 0.04em; }
+
+      /* Tribute notice — on every page */
+      .notice {
+        margin-top: 2.8rem; padding-top: 1.1rem; border-top: 1px solid var(--line-soft);
+        font-size: 0.92rem; line-height: 1.6; color: var(--cream-faint); font-style: italic;
+      }
+
+      /* Colophon */
+      .colophon-list { list-style: none; margin: 0 0 1.4rem; padding: 0; }
+      .colophon-list li { padding: 0.55rem 0; border-bottom: 1px solid var(--line-soft); font-size: var(--reader-size); }
+      .colophon-list a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted var(--gold-deep); }
+      .colophon-list a:hover { color: var(--gold-bright); }
+
+      /* ---------- Bottom navigation ---------- */
+      .pager {
+        position: sticky; bottom: 0; z-index: 30;
+        background: rgba(5, 8, 20, 0.94); backdrop-filter: blur(8px);
+        border-top: 1px solid var(--line-soft);
+        padding: 0.7rem 1rem calc(0.7rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .pager-inner {
+        max-width: 44rem; margin: 0 auto;
+        display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      }
+      .pager-btn {
+        appearance: none; border: 1px solid var(--line); background: transparent;
+        color: var(--cream); font-family: "EB Garamond", Georgia, serif;
+        font-size: 1rem; letter-spacing: 0.08em; cursor: pointer;
+        padding: 0.55rem 1.1rem; border-radius: 3px; min-width: 6.5rem;
+      }
+      .pager-btn:hover:not(:disabled), .pager-btn:focus-visible:not(:disabled) { border-color: var(--gold); color: var(--gold); outline: none; }
+      .pager-btn:disabled { opacity: 0.32; cursor: default; }
+      .page-count { font-size: 0.95rem; letter-spacing: 0.2em; color: var(--cream-faint); white-space: nowrap; }
+
+      @media (max-width: 480px) {
+        .toolbar .brand { font-size: 0.72rem; letter-spacing: 0.1em; }
+        .pager-btn { min-width: 5.4rem; padding: 0.55rem 0.7rem; }
+        .toc-note { display: none; }
+        .cover .frame { padding: 2.2rem 1.1rem 2rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+    <header class="toolbar">
+      <span class="brand">2 Intelligent</span>
+      <div class="tools" role="group" aria-label="Reader controls">
+        <button class="tool-btn" id="fontDown" type="button" aria-label="Decrease text size">A−</button>
+        <button class="tool-btn" id="fontUp" type="button" aria-label="Increase text size">A+</button>
+        <button class="tool-btn wide" id="tocBtn" type="button">Contents</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+
+      <!-- ============ COVER ============ -->
+      <section class="page cover" data-title="Cover">
+        <div class="frame">
+          <p class="over">A Tribute in Two Witnesses</p>
+          <h1 class="title">2 INTELLIGENT</h1>
+          <p class="byline">Byron Jupiter · December 2026</p>
+          <div class="rule center"></div>
+          <div class="body-text">
+            <p>The name means intelligence and love as the legacy — the moments where Tupac Shakur thought deepest and loved loudest, set beside matching tribute pages for Dr. Martin Luther King Jr., whose intelligence was an argument and whose love was a discipline.</p>
+          </div>
+          <p class="standard">Two witnesses, one standard: think hard, love loud, serve.</p>
+        </div>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ CONTENTS ============ -->
+      <section class="page plain" data-title="Contents">
+        <p class="chapter-mark">The Book</p>
+        <h2 class="title">Contents</h2>
+        <div class="rule"></div>
+
+        <p class="toc-group">Tupac Shakur — The Mind and the Heart</p>
+        <ol class="toc-list">
+          <li><button type="button" data-goto="2"><span class="toc-num">1</span><span class="toc-name">The Reader</span><span class="toc-note">Baltimore</span></button></li>
+          <li><button type="button" data-goto="3"><span class="toc-num">2</span><span class="toc-name">&ldquo;Keep Ya Head Up&rdquo;</span><span class="toc-note">1993</span></button></li>
+          <li><button type="button" data-goto="4"><span class="toc-num">3</span><span class="toc-name">&ldquo;Dear Mama&rdquo;</span><span class="toc-note">1995</span></button></li>
+          <li><button type="button" data-goto="5"><span class="toc-num">4</span><span class="toc-name">&ldquo;Changes&rdquo;</span><span class="toc-note">1992 · 1998</span></button></li>
+          <li><button type="button" data-goto="6"><span class="toc-num">5</span><span class="toc-name">The Poet</span><span class="toc-note">The Rose</span></button></li>
+          <li><button type="button" data-goto="7"><span class="toc-num">6</span><span class="toc-name">The Interviews</span><span class="toc-note">1995</span></button></li>
+        </ol>
+
+        <p class="toc-group">Dr. Martin Luther King Jr. — The Argument and the Discipline</p>
+        <ol class="toc-list">
+          <li><button type="button" data-goto="8"><span class="toc-num">7</span><span class="toc-name">Letter from Birmingham Jail</span><span class="toc-note">1963</span></button></li>
+          <li><button type="button" data-goto="9"><span class="toc-num">8</span><span class="toc-name">The Nobel Peace Prize</span><span class="toc-note">1964</span></button></li>
+          <li><button type="button" data-goto="10"><span class="toc-num">9</span><span class="toc-name">&ldquo;The Drum Major Instinct&rdquo;</span><span class="toc-note">1968</span></button></li>
+          <li><button type="button" data-goto="11"><span class="toc-num">10</span><span class="toc-name">&ldquo;I&rsquo;ve Been to the Mountaintop&rdquo;</span><span class="toc-note">1968</span></button></li>
+          <li><button type="button" data-goto="12"><span class="toc-num">11</span><span class="toc-name">&ldquo;I Have a Dream&rdquo;</span><span class="toc-note">1963</span></button></li>
+        </ol>
+
+        <p class="toc-group">The House</p>
+        <ol class="toc-list">
+          <li><button type="button" data-goto="13"><span class="toc-num">—</span><span class="toc-name">Why Tribute Pages</span><span class="toc-note">Closing</span></button></li>
+          <li><button type="button" data-goto="14"><span class="toc-num">—</span><span class="toc-name">Colophon</span><span class="toc-note">Sources</span></button></li>
+        </ol>
+
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 1 · THE READER ============ -->
+      <section class="page" data-title="The Reader">
+        <p class="chapter-mark">Tupac Shakur · Chapter One</p>
+        <h2 class="title">The Reader</h2>
+        <p class="dateline">Baltimore · Before the Records</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>Before the records, the school. In Baltimore, the teenage Tupac Shakur won a place at the Baltimore School for the Arts as a theatre major and studied acting, poetry, jazz, and ballet.</p>
+          <p>He performed Shakespeare and danced the Mouse King in <em>The Nutcracker</em>, and by every teacher&rsquo;s account he read everything he could reach.</p>
+          <p>The intelligence came first — trained, like a craft, before it was ever a style.</p>
+        </div>
+        <a class="source-link" href="https://www.youtube.com/@2PacOfficialYT" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The official 2Pac channel · youtube.com/@2PacOfficialYT</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 2 · KEEP YA HEAD UP ============ -->
+      <section class="page" data-title="Keep Ya Head Up">
+        <p class="chapter-mark">Tupac Shakur · Chapter Two</p>
+        <h2 class="title">&ldquo;Keep Ya Head Up&rdquo;</h2>
+        <p class="dateline">1993 · Strictly 4 My N.I.G.G.A.Z.</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>From the album <em>Strictly 4 My N.I.G.G.A.Z.</em> At twenty-one, in an era when the charts rewarded hardness, he made a hit out of defending women — mothers raising children alone, women carrying households the world looked down on.</p>
+          <p>The song argues their case with patience and respect.</p>
+          <p>Care, written as a position, not a sentiment.</p>
+        </div>
+        <a class="source-link" href="https://www.youtube.com/@2PacOfficialYT" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The official 2Pac channel · youtube.com/@2PacOfficialYT</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 3 · DEAR MAMA ============ -->
+      <section class="page" data-title="Dear Mama">
+        <p class="chapter-mark">Tupac Shakur · Chapter Three</p>
+        <h2 class="title">&ldquo;Dear Mama&rdquo;</h2>
+        <p class="dateline">1995 · Me Against the World</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>From <em>Me Against the World</em>. A son&rsquo;s gratitude to his mother, Afeni Shakur, told honestly — her strength and her struggles both named, neither hidden.</p>
+          <p>That honesty is the point: the love in this song is not flattery. It is a full accounting that ends in thanks, and it became the standard by which hip-hop honors mothers.</p>
+        </div>
+        <a class="source-link" href="https://www.youtube.com/@2PacOfficialYT" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The official 2Pac channel · youtube.com/@2PacOfficialYT</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 4 · CHANGES ============ -->
+      <section class="page" data-title="Changes">
+        <p class="chapter-mark">Tupac Shakur · Chapter Four</p>
+        <h2 class="title">&ldquo;Changes&rdquo;</h2>
+        <p class="dateline">Recorded 1992 · Released 1998</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>He recorded it at twenty-one, during his Interscope years, produced by Deon Evans (Big D the Impossible) and built on Bruce Hornsby&rsquo;s &ldquo;The Way It Is.&rdquo;</p>
+          <p>It waited six years and reached the world on October 13, 1998, on the <em>Greatest Hits</em> album, after his death.</p>
+          <p>Its subjects are racism, poverty, police brutality, drugs, and war — seen clearly, named plainly, and closed with the insistence that change begins with how people treat each other.</p>
+        </div>
+        <a class="source-link" href="https://www.youtube.com/watch?v=Vl8J0ffimVg" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The official &ldquo;Changes&rdquo; video · The official 2Pac channel</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 5 · THE POET ============ -->
+      <section class="page" data-title="The Poet">
+        <p class="chapter-mark">Tupac Shakur · Chapter Five</p>
+        <h2 class="title">The Poet</h2>
+        <p class="dateline">The Rose That Grew from Concrete · 1999</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p><em>The Rose That Grew from Concrete</em> — seventy-two poems written between 1989 and 1991, when he was eighteen to twenty years old, published November 1, 1999, by Pocket Books through its MTV Books imprint.</p>
+          <p>The title poem, which he marked &ldquo;Autobiographical,&rdquo; gives the collection its thesis: a rose that grew up through concrete — beauty and intelligence forcing their way through the hardest ground, damaged and still blooming.</p>
+          <p>This page names and describes the poem only; its text is not reproduced here.</p>
+        </div>
+        <a class="source-link" href="https://2pac.com" target="_blank" rel="noopener">Find the book through the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The estate&rsquo;s official site · 2pac.com</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 6 · THE INTERVIEWS ============ -->
+      <section class="page" data-title="The Interviews">
+        <p class="chapter-mark">Tupac Shakur · Chapter Six</p>
+        <h2 class="title">The Interviews</h2>
+        <p class="dateline">Clinton Correctional Facility · 1995</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>In 1995, at Clinton Correctional Facility in Dannemora, New York, a twenty-three-year-old sat for a prison interview and reasoned — about reading and writing through months of lockdown, about responsibility, about what a platform owes the people who gave it.</p>
+          <p>His album <em>Me Against the World</em> reached number one while he was inside.</p>
+          <p>The early interviews show the same mind before the fame hardened around it: a young man working out, in public, what fame should be for.</p>
+        </div>
+        <a class="source-link" href="https://www.youtube.com/@2PacOfficialYT" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The official 2Pac channel · youtube.com/@2PacOfficialYT</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 7 · LETTER FROM BIRMINGHAM JAIL ============ -->
+      <section class="page" data-title="Letter from Birmingham Jail">
+        <p class="chapter-mark">Dr. Martin Luther King Jr. · Chapter Seven</p>
+        <h2 class="title">Letter from Birmingham Jail</h2>
+        <p class="dateline">Birmingham, Alabama · April 1963</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>Arrested in Birmingham, Alabama, for marching without a permit, Dr. King answered eight white clergymen who had called his campaign untimely — writing in margins and on scraps from a jail cell in April 1963.</p>
+          <p>The letter makes the movement&rsquo;s central argument in his own careful logic: that communities are bound together and no one inside them is an outsider, that nonviolent direct action exists to force a negotiation a city refuses on its own, and that waiting for a better time has always meant never.</p>
+          <p>Its text belongs to his estate and is not reproduced here; The King Center&rsquo;s archive holds it.</p>
+        </div>
+        <a class="source-link" href="https://thekingcenter.org/archive" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The King Center digital archive · thekingcenter.org/archive</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 8 · THE NOBEL PEACE PRIZE ============ -->
+      <section class="page" data-title="The Nobel Peace Prize">
+        <p class="chapter-mark">Dr. Martin Luther King Jr. · Chapter Eight</p>
+        <h2 class="title">The Nobel Peace Prize</h2>
+        <p class="dateline">1964 · At Thirty-Five</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>In 1964, at thirty-five — the youngest recipient of his era — Dr. King received the Nobel Peace Prize.</p>
+          <p>He accepted it not as a personal honor but on behalf of the civil rights movement, and gave the prize money to the movement&rsquo;s work.</p>
+          <p>The award told the world what the marchers already knew: nonviolence was not weakness; it was the strongest argument on the field.</p>
+        </div>
+        <a class="source-link" href="https://thekingcenter.org" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The King Center · thekingcenter.org</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 9 · THE DRUM MAJOR INSTINCT ============ -->
+      <section class="page" data-title="The Drum Major Instinct">
+        <p class="chapter-mark">Dr. Martin Luther King Jr. · Chapter Nine</p>
+        <h2 class="title">&ldquo;The Drum Major Instinct&rdquo;</h2>
+        <p class="dateline">Ebenezer Baptist Church · February 4, 1968</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>Preached at Ebenezer Baptist Church in Atlanta two months before his death. The sermon takes the most human of urges — the wish to be first, to lead the parade — and turns it: be first in love, first in generosity, first in service.</p>
+          <p>Greatness, he argues, is not measured by what a person gathers but by whom they serve, and everyone can be great because everyone can serve.</p>
+          <p>The sermon&rsquo;s text is not reproduced here.</p>
+        </div>
+        <a class="source-link" href="https://thekingcenter.org" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The King Center · thekingcenter.org</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 10 · THE MOUNTAINTOP ============ -->
+      <section class="page" data-title="I've Been to the Mountaintop">
+        <p class="chapter-mark">Dr. Martin Luther King Jr. · Chapter Ten</p>
+        <h2 class="title">&ldquo;I&rsquo;ve Been to the Mountaintop&rdquo;</h2>
+        <p class="dateline">Mason Temple, Memphis · April 3, 1968</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>His last speech, delivered at Mason Temple in Memphis, Tennessee, standing with the city&rsquo;s striking sanitation workers — men asking to be treated as men.</p>
+          <p>He reviewed the movement&rsquo;s long road, spoke of his own mortality without fear, and closed by placing the workers&rsquo; cause inside a promise larger than himself.</p>
+          <p>He was assassinated the next day, April 4, 1968. The speech&rsquo;s text belongs to his estate and is not reproduced here.</p>
+        </div>
+        <a class="source-link" href="https://thekingcenter.org" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The King Center · thekingcenter.org</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ 11 · I HAVE A DREAM ============ -->
+      <section class="page" data-title="I Have a Dream">
+        <p class="chapter-mark">Dr. Martin Luther King Jr. · Chapter Eleven</p>
+        <h2 class="title">&ldquo;I Have a Dream&rdquo;</h2>
+        <p class="dateline">Lincoln Memorial, Washington · August 28, 1963</p>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>Delivered from the steps of the Lincoln Memorial at the March on Washington for Jobs and Freedom, before a quarter of a million people.</p>
+          <p>It is named here and honored here — and, by the house&rsquo;s rule, its text is NOT reproduced: the words are the property of Dr. King&rsquo;s estate.</p>
+          <p>Hear it whole, in his voice, at the official source: The King Center.</p>
+        </div>
+        <a class="source-link" href="https://thekingcenter.org" target="_blank" rel="noopener">Watch / hear it at the official source <span class="arrow">&rarr;</span></a>
+        <span class="source-host">The King Center · thekingcenter.org</span>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ CLOSING · WHY TRIBUTE PAGES ============ -->
+      <section class="page" data-title="Why Tribute Pages">
+        <p class="chapter-mark">The House · Closing</p>
+        <h2 class="title">Why Tribute Pages</h2>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p>Byron Jupiter&rsquo;s purpose in ordering this Space — honor without infringing. These two legacies do not need to be copied to be carried.</p>
+          <p>The recordings, the footage, the speeches, and the poems belong to their estates and rightsholders, and this house respects those rights in full.</p>
+          <p>A tribute page does the work the right way: it thinks about what these moments mean, in our own words, and then it points — to the official record, the official channels, the official archive — where the work itself lives.</p>
+          <p>Intelligence honors intelligence. Love respects ownership.</p>
+          <p>— The Box Studios, New Orleans.</p>
+        </div>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+      <!-- ============ COLOPHON ============ -->
+      <section class="page plain" data-title="Colophon">
+        <p class="chapter-mark">The Book</p>
+        <h2 class="title">Colophon</h2>
+        <div class="rule"></div>
+        <div class="body-text">
+          <p><em>2 Intelligent</em> was set in type only — no photographs, no portraits, no reproduced text — in the Vatican colors of the house: deep field, gold, and cream. Sources for every page:</p>
+        </div>
+        <ul class="colophon-list">
+          <li>The official 2Pac channel — <a href="https://www.youtube.com/@2PacOfficialYT" target="_blank" rel="noopener">youtube.com/@2PacOfficialYT</a></li>
+          <li>The official &ldquo;Changes&rdquo; video — <a href="https://www.youtube.com/watch?v=Vl8J0ffimVg" target="_blank" rel="noopener">youtube.com/watch?v=Vl8J0ffimVg</a></li>
+          <li>The estate&rsquo;s official site — <a href="https://2pac.com" target="_blank" rel="noopener">2pac.com</a></li>
+          <li>The King Center — <a href="https://thekingcenter.org" target="_blank" rel="noopener">thekingcenter.org</a></li>
+          <li>The King Center digital archive — <a href="https://thekingcenter.org/archive" target="_blank" rel="noopener">thekingcenter.org/archive</a></li>
+          <li>Standard published discography and publication records, for dates.</li>
+        </ul>
+        <div class="body-text">
+          <p>Byron Jupiter · The Box Studios, New Orleans · December 2026.</p>
+        </div>
+        <p class="notice">A tribute. All recordings, footage, and speeches remain the property of their estates and rightsholders. This page links to official sources only — nothing here is re-uploaded or reproduced.</p>
+      </section>
+
+    </main>
+
+    <nav class="pager" aria-label="Page navigation">
+      <div class="pager-inner">
+        <button class="pager-btn" id="prevBtn" type="button">&larr; Back</button>
+        <span class="page-count" id="pageCount" aria-live="polite"></span>
+        <button class="pager-btn" id="nextBtn" type="button">Next &rarr;</button>
+      </div>
+    </nav>
+
+    <script>
+      (function () {
+        var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+        var total = pages.length;
+        var current = 0;
+        var fill = document.getElementById("progressFill");
+        var count = document.getElementById("pageCount");
+        var prevBtn = document.getElementById("prevBtn");
+        var nextBtn = document.getElementById("nextBtn");
+
+        function show(i) {
+          current = Math.max(0, Math.min(total - 1, i));
+          pages.forEach(function (p, idx) { p.classList.toggle("active", idx === current); });
+          fill.style.width = ((current + 1) / total * 100) + "%";
+          count.textContent = "Page " + (current + 1) + " of " + total;
+          prevBtn.disabled = current === 0;
+          nextBtn.disabled = current === total - 1;
+          nextBtn.innerHTML = current === total - 2 ? "Colophon &rarr;" : "Next &rarr;";
+          window.scrollTo(0, 0);
+        }
+
+        prevBtn.addEventListener("click", function () { show(current - 1); });
+        nextBtn.addEventListener("click", function () { show(current + 1); });
+
+        document.getElementById("tocBtn").addEventListener("click", function () { show(1); });
+
+        Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (btn) {
+          btn.addEventListener("click", function () { show(parseInt(btn.getAttribute("data-goto"), 10)); });
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") { show(current + 1); }
+          else if (e.key === "ArrowLeft") { show(current - 1); }
+        });
+
+        var touchX = null;
+        document.addEventListener("touchstart", function (e) {
+          touchX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        document.addEventListener("touchend", function (e) {
+          if (touchX === null) { return; }
+          var dx = e.changedTouches[0].clientX - touchX;
+          if (Math.abs(dx) > 70) { show(current + (dx < 0 ? 1 : -1)); }
+          touchX = null;
+        }, { passive: true });
+
+        var sizes = [1.0, 1.14, 1.3, 1.48];
+        var sizeIdx = 1;
+        function applySize() {
+          document.documentElement.style.setProperty("--reader-size", sizes[sizeIdx] + "rem");
+        }
+        document.getElementById("fontUp").addEventListener("click", function () {
+          if (sizeIdx < sizes.length - 1) { sizeIdx++; applySize(); }
+        });
+        document.getElementById("fontDown").addEventListener("click", function () {
+          if (sizeIdx > 0) { sizeIdx--; applySize(); }
+        });
+
+        show(0);
+      })();
+    </script>
+  </body>
+</html>
